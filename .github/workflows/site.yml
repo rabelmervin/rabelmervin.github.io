@@ -1,0 +1,53 @@
+name: Update and deploy site
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # every hour, checks Substack for a new post
+  push:
+    branches: [main, project]
+  workflow_dispatch:        # adds a "Run workflow" button
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check Substack
+        # a feed problem never blocks your own edits from going live
+        continue-on-error: ${{ github.event_name == 'push' }}
+        run: python3 update_articles.py
+
+      - name: Save new articles
+        id: save
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update articles from Substack" -- index.html
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.save.outputs.changed == 'true' || github.event_name != 'schedule'
+        with:
+          path: .
+
+      - id: deploy
+        if: steps.save.outputs.changed == 'true' || github.event_name != 'schedule'
+        uses: actions/deploy-pages@v5
