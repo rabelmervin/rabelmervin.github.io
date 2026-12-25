@@ -179,3 +179,7 @@ article section{margin-bottom:48px}h2{font-size:22px}.big{font-size:19px}
 }
 
 .nodes{display:none}
+.faq{max-width:900px;padding:0 var(--pad);margin:0 0 64px;box-sizing:content-box}
+.faq h2{font-size:26px;margin:0 0 8px}.faq h2::before{content:"";display:inline-block;width:14px;height:14px;margin-right:14px;background:var(--hot)}
+.faq h3{margin:0;padding-top:22px;font-size:17px}.faq p{margin:8px 0 0;padding-bottom:22px;border-bottom:1px dashed #666;color:#cfcfcf}.faq p a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--hot);text-underline-offset:4px}
+.faq p:last-child{border:0;padding-bottom:0}
