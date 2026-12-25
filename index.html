@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rabel Mervin</title>
+<meta name="claude:search" content="Personal developer portfolio site for Rabel Mervin. Lists open source work on Score, Cilium and wasmCloud with a clickable link to each pull request, plus talks, articles and contact links. Dark charcoal grid design with monospace type and orange square accents.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{color-scheme:dark;--bg:#1f1f1f;--card:#292929;--line:#4a4a4a;--ink:#ededed;--dim:#a9a9a9;--hot:#f4511e;--pad:max(20px,6vw,calc((100vw - 1240px)/2))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg) url(grain-soft.png);color:var(--ink);font:16px/1.55 "IBM Plex Mono",ui-monospace,Menlo,monospace;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+h2{display:flex;align-items:center;gap:16px;margin:0 0 24px;font-size:27px;font-weight:600;line-height:1.2}
+h2::before,.sq::before{content:"";flex:none;width:15px;height:15px;background:var(--hot)}
+/* sections sit on the same dashed grid as the hero */
+section{position:relative;padding:72px var(--pad) 0}
+section+style+section,section+section{margin-top:72px;border-top:1px dashed #4a4b48}
+section+style+section::after,section+section::after{content:"";position:absolute;top:-8px;right:var(--pad);width:15px;height:15px;background:#5a5b58}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{position:relative;padding:28px var(--pad) 25px;isolation:isolate;overflow:hidden;background:#1d1e1c;border-bottom:1px dashed #555}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:url(grain.png)}
+.art{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 32px;flex-wrap:wrap}
+.logo{font:700 50px/1 Caveat,cursive}.logo i{color:var(--hot);font-style:normal}
+nav{display:flex;flex-wrap:wrap;gap:0 24px}nav a{padding:10px 0}nav a:hover,.links a:hover{color:var(--hot)}
+.top{display:grid;grid-template-columns:minmax(0,1.88fr) minmax(0,1fr);gap:88px;margin-top:106px}
+.pitch{background:var(--bg);border:1px dashed #777;padding:38px}
+.social{display:flex;gap:12px}.social a{display:grid;place-items:center;width:46px;height:46px;border:1px solid #777;font-size:20px}.social a:hover{border-color:var(--hot);color:var(--hot)}
+h1{margin:36px 0 32px;font-size:clamp(34px,4.6vw,58px);line-height:1.19;font-weight:700}
+.pi{color:var(--hot)}.dim{color:#8b8d89}
+.sq{display:inline-flex;align-items:center;gap:10px}.sq::before{width:9px;height:9px}
+.btn{border:1px solid #777;padding:12px 24px}.btn:hover{border-color:var(--hot)}
+.photo{display:grid;place-items:center;min-height:300px;background:#333;border:1px dashed #777}
+.photo{position:relative}.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 50%}
+.tags{display:flex;flex-wrap:wrap;gap:10px 40px;margin-top:46px}.tags .g::before{background:#777}
+/* tablets and phones: one centred box, photo then socials then headline then button */
+@media(max-width:1000px){
+.nodes{display:none}
+.top{display:flex;flex-direction:column;align-items:center;gap:28px;margin-top:44px;padding:40px 32px;background:var(--bg);border:1px dashed #777}
+.photo{order:-1;width:min(100%,340px);min-height:0;aspect-ratio:1}
+.pitch{padding:0;border:0;text-align:center}
+.social{justify-content:center}
+h1{margin:28px 0;font-size:clamp(30px,10vw,58px)}
+.tags{flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:32px}
+}
+@media(max-width:600px){
+.hero{padding-top:20px}
+header{flex-direction:column;align-items:center;gap:6px}
+header nav{align-self:stretch;flex-wrap:nowrap;justify-content:space-between;gap:0 8px;font-size:clamp(12.5px,3.7vw,15px);white-space:nowrap}
+.top{margin-top:20px;padding:24px 18px 28px;gap:24px}
+.tags{font-size:15px;gap:8px 22px}
+section{padding-top:56px}
+}
+</style>
+<div class="hero">
+<svg class="art" aria-hidden="true">
+<g class="tiles"><path fill="#272826" d="M-3 639h160v160h-160z"/><path fill="#2f302e" d="M-3 959h160v160h-160z"/><path fill="#191a18" d="M-3 1279h160v160h-160z"/><path fill="#272826" d="M157 -1h160v160h-160z"/><path fill="#2f302e" d="M157 799h160v160h-160z"/><path fill="#272826" d="M157 1119h160v160h-160z"/><path fill="#191a18" d="M317 159h160v160h-160z"/><path fill="#272826" d="M317 799h160v160h-160z"/><path fill="#191a18" d="M317 959h160v160h-160z"/><path fill="#2f302e" d="M317 1279h160v160h-160z"/><path fill="#272826" d="M477 1119h160v160h-160z"/><path fill="#272826" d="M637 -1h160v160h-160z"/><path fill="#191a18" d="M637 159h160v160h-160z"/><path fill="#272826" d="M637 479h160v160h-160z"/><path fill="#272826" d="M637 799h160v160h-160z"/><path fill="#191a18" d="M797 -1h160v160h-160z"/><path fill="#2f302e" d="M797 159h160v160h-160z"/><path fill="#272826" d="M797 319h160v160h-160z"/><path fill="#191a18" d="M797 479h160v160h-160z"/><path fill="#2f302e" d="M797 639h160v160h-160z"/><path fill="#191a18" d="M797 799h160v160h-160z"/><path fill="#272826" d="M957 -1h160v160h-160z"/><path fill="#191a18" d="M957 319h160v160h-160z"/><path fill="#272826" d="M957 639h160v160h-160z"/><path fill="#2f302e" d="M957 799h160v160h-160z"/><path fill="#2f302e" d="M1117 -1h160v160h-160z"/><path fill="#272826" d="M1117 159h160v160h-160z"/><path fill="#2f302e" d="M1117 319h160v160h-160z"/><path fill="#272826" d="M1117 479h160v160h-160z"/><path fill="#191a18" d="M1117 639h160v160h-160z"/><path fill="#272826" d="M1117 799h160v160h-160z"/><path fill="#2f302e" d="M1277 -1h160v160h-160z"/><path fill="#191a18" d="M1277 159h160v160h-160z"/><path fill="#2f302e" d="M1277 319h160v160h-160z"/><path fill="#2f302e" d="M1277 479h160v160h-160z"/><path fill="#191a18" d="M1277 639h160v160h-160z"/><path fill="#191a18" d="M1277 799h160v160h-160z"/><path fill="#272826" d="M1277 959h160v160h-160z"/><path fill="#272826" d="M1277 1119h160v160h-160z"/><path fill="#191a18" d="M1277 1279h160v160h-160z"/><path fill="#2f302e" d="M1437 -1h160v160h-160z"/><path fill="#191a18" d="M1437 159h160v160h-160z"/><path fill="#272826" d="M1437 319h160v160h-160z"/><path fill="#2f302e" d="M1437 639h160v160h-160z"/><path fill="#272826" d="M1437 799h160v160h-160z"/><path fill="#272826" d="M1437 959h160v160h-160z"/><path fill="#191a18" d="M1437 1279h160v160h-160z"/><path fill="#191a18" d="M1597 159h160v160h-160z"/><path fill="#2f302e" d="M1597 319h160v160h-160z"/><path fill="#2f302e" d="M1597 479h160v160h-160z"/><path fill="#191a18" d="M1597 639h160v160h-160z"/><path fill="#272826" d="M1597 799h160v160h-160z"/><path fill="#191a18" d="M1597 959h160v160h-160z"/><path fill="#191a18" d="M1597 1279h160v160h-160z"/><path fill="#272826" d="M1757 479h160v160h-160z"/><path fill="#272826" d="M1757 639h160v160h-160z"/><path fill="#191a18" d="M1757 799h160v160h-160z"/><path fill="#2f302e" d="M1757 1119h160v160h-160z"/><path fill="#272826" d="M1757 1279h160v160h-160z"/><path fill="#2f302e" d="M1917 -1h160v160h-160z"/><path fill="#191a18" d="M1917 159h160v160h-160z"/><path fill="#272826" d="M1917 319h160v160h-160z"/><path fill="#191a18" d="M1917 479h160v160h-160z"/><path fill="#272826" d="M1917 639h160v160h-160z"/><path fill="#272826" d="M1917 799h160v160h-160z"/><path fill="#2f302e" d="M1917 959h160v160h-160z"/><path fill="#2f302e" d="M2077 -1h160v160h-160z"/><path fill="#272826" d="M2077 159h160v160h-160z"/><path fill="#2f302e" d="M2077 319h160v160h-160z"/><path fill="#191a18" d="M2077 479h160v160h-160z"/><path fill="#272826" d="M2077 799h160v160h-160z"/><path fill="#272826" d="M2077 959h160v160h-160z"/><path fill="#272826" d="M2077 1119h160v160h-160z"/><path fill="#191a18" d="M2077 1279h160v160h-160z"/><path fill="#272826" d="M2237 -1h160v160h-160z"/><path fill="#191a18" d="M2237 479h160v160h-160z"/><path fill="#2f302e" d="M2237 799h160v160h-160z"/><path fill="#272826" d="M2237 1119h160v160h-160z"/><path fill="#2f302e" d="M2237 1279h160v160h-160z"/><path fill="#272826" d="M2397 479h160v160h-160z"/><path fill="#272826" d="M2397 639h160v160h-160z"/><path fill="#2f302e" d="M2397 959h160v160h-160z"/><path fill="#2f302e" d="M2397 1119h160v160h-160z"/><path fill="#2f302e" d="M2397 1279h160v160h-160z"/><path fill="#2f302e" d="M2557 -1h160v160h-160z"/><path fill="#191a18" d="M2557 319h160v160h-160z"/><path fill="#272826" d="M2557 479h160v160h-160z"/><path fill="#272826" d="M2557 639h160v160h-160z"/><path fill="#272826" d="M2557 799h160v160h-160z"/><path fill="#272826" d="M2557 1119h160v160h-160z"/><path fill="#272826" d="M2557 1279h160v160h-160z"/></g>
+<path fill="none" stroke="#484a46" stroke-dasharray="5 5" d="M157 0V1500 M317 0V1500 M477 0V1500 M637 0V1500 M797 0V1500 M957 0V1500 M1117 0V1500 M1277 0V1500 M1437 0V1500 M1597 0V1500 M1757 0V1500 M1917 0V1500 M2077 0V1500 M2237 0V1500 M2397 0V1500 M2557 0V1500 M0 159H2800 M0 319H2800 M0 479H2800 M0 639H2800 M0 799H2800 M0 959H2800 M0 1119H2800 M0 1279H2800"/>
+<path fill="none" stroke="#464844" stroke-width="1.5" d="M-20 350L2780 -6551 M-20 350L2780 -1735 M-20 350L2780 -624 M-20 350L2780 1167 M-20 350L2780 2192 M-20 350L2780 6273 M-20 350L478 153M-20 350L797 479M-20 350L957 159"/>
+<g class="nodes"><path fill="#f4511e" d="M469 144h18v18h-18z"/><path fill="#6a6b68" d="M788 470h18v18h-18z"/><path fill="#5a5b58" d="M948 150h18v18h-18z"/></g></svg>
+<header><a class="logo" href="#top" id="top">Rabel Mervin<i>.</i></a>
+<nav aria-label="Main"><a href="#open-source">Open Source</a><a href="#talks">Talks</a><a href="#articles">Articles</a><a href="#contact">Contact</a></nav></header>
+<div class="top"><div class="pitch">
+<div class="social">
+<a href="https://x.com/Rabeltwts" target="_blank" rel="noopener" aria-label="X" title="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+<a href="https://linkedin.com/in/rabelmervin" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+<a href="https://github.com/rabelmervin" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+</div>
+<h1>A <span class="pi">T</span>-SHAPED<br>ENGINEER <span class="dim">FOR<br>TEAMS THAT</span><br>MOVE FAST.</h1>
+<a class="btn sq" href="#open-source">See my work</a></div>
+<div class="photo"><img src="rabel-mervin.jpg" width="1024" height="1020" alt="Portrait of Rabel Mervin smiling, wearing clear-framed glasses"></div></div>
+<div class="tags"><span class="sq g">Software Engineer</span><span class="sq">Speaker</span><span class="sq g">Community Advocate</span></div>
+</div>
+
+<style>
+.about{text-align:center}
+.about p{max-width:74ch;margin:0 auto 28px;text-wrap:balance;font-size:clamp(17px,1.6vw,20px);line-height:1.7}
+.about .btn{display:inline-block;border-color:var(--hot);background:var(--hot);color:#141414;font-weight:600}.about .btn:hover{background:#ff7a50}
+</style>
+<section class="about" id="about" aria-label="About me">
+<p>Rabel Mervin is a Software Engineer, Tech Speaker, Writer and an active contributor to the cloud-native open-source community. His work focuses on distributed systems, Kubernetes, and WebAssembly. He is a core team member of the FromDevToOps community.</p>
+<a class="btn" href="experience.html">Experience →</a></section>
+
+<style>
+.repos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.repo{display:flex;flex-direction:column;background:#262725;border:1px dashed #666;padding:28px 26px 22px}
+.repo:nth-child(2){background:#2f302e}.repo:nth-child(3){background:#1a1b19}
+.repo h3{margin:0;font-size:21px;line-height:1.3}.repo h3 a:hover{color:var(--hot)}
+.meta{margin:4px 0 16px;color:var(--dim);font-size:14px}
+.repo>p{margin:0 0 20px;font-size:15px}.repo>p a{text-decoration:underline;text-decoration-color:var(--hot);text-underline-offset:4px}
+.press{display:block;margin:0 0 22px;padding:14px 16px;border:1px solid var(--hot);font-size:14px;line-height:1.5}.press b{display:block;margin-bottom:4px;color:var(--hot);font-size:15px;line-height:1.4}.press:hover{background:#333}
+.repo ul{list-style:none;margin:0 0 20px;padding:0}
+.pr{display:block;border-top:1px dashed #666;padding:14px 0;font-size:14px;line-height:1.5}
+.pr b{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;margin-bottom:4px;font-size:15px;font-weight:600}
+.pr b span{color:var(--hot);white-space:nowrap}.pr b em{flex:none}.pr b em{font-style:normal;font-weight:400;font-size:13px;color:var(--dim)}
+.pr b .now{padding:1px 8px;border:1px solid var(--hot);color:var(--ink);white-space:nowrap}
+.pr:hover{background:#333;box-shadow:-10px 0 #333,10px 0 #333}.pr:hover b span{text-decoration:underline}
+.tech{margin-top:auto;border-top:1px dashed #666;padding-top:14px;color:var(--dim);font-size:13px}
+@media(max-width:1000px){.repos{grid-template-columns:1fr}.press{max-width:none}}
+@media(min-width:601px) and (max-width:1000px){.repo ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0 24px}}
+@media(max-width:600px){.repo{padding:24px 18px 20px}}
+</style>
+<section id="open-source"><h2>Open Source</h2><div class="repos">
+
+<article class="repo"><h3><a href="https://github.com/score-spec" target="_blank" rel="noopener">Score ↗</a></h3>
+<div class="meta">CNCF Sandbox · Dec 2024 – Present</div>
+<p>Made local provisioners usable for end users.</p>
+<a class="press" href="https://score.dev/blog/celebrating-1-year-as-cncf-sandbox/" target="_blank" rel="noopener"><b>Mentioned by name in Score’s official blog ↗</b>“Celebrating 1 year as CNCF Sandbox”, July 2025, credits my work on local and inline provisioners.</a>
+<ul>
+<li><a class="pr" href="https://github.com/score-spec/score-compose/pull/284" target="_blank" rel="noopener"><b><span>PR #284 ↗</span><em>Merged</em></b>PostgreSQL provisioner that automates admin credential creation</a></li>
+<li><a class="pr" href="https://github.com/score-spec/score-compose/pull/221" target="_blank" rel="noopener"><b><span>PR #221 ↗</span><em>Merged</em></b>Stdin and file input for loading provisioners from the CLI</a></li>
+<li><a class="pr" href="https://github.com/score-spec/score-go/pull/85" target="_blank" rel="noopener"><b><span>PR #85 ↗</span><em>Merged</em></b>Moved shared input handling into score-go to remove duplication</a></li>
+</ul><div class="tech">Go</div></article>
+
+<article class="repo"><h3><a href="https://github.com/cilium/cilium" target="_blank" rel="noopener">Cilium ↗</a></h3>
+<div class="meta">CNCF Graduated · May 2025 – Jan 2026</div>
+<p>Proposed observability and deployment safety changes of 400+ lines each, iterating with maintainers through review.</p>
+<ul>
+<li><a class="pr" href="https://github.com/cilium/cilium/pull/41397" target="_blank" rel="noopener"><b><span>PR #41397 ↗</span><em>Proposal</em></b>Prometheus metrics for remaining IPs in Multi-pool IPAM</a></li>
+<li><a class="pr" href="https://github.com/cilium/cilium/pull/40270" target="_blank" rel="noopener"><b><span>PR #40270 ↗</span><em>Proposal</em></b>BGP session health in the agent’s readiness probe, for safer Kubernetes rollouts</a></li>
+</ul><div class="tech">Go · Prometheus · Kubernetes · Docker · Helm</div></article>
+
+<article class="repo"><h3><a href="https://github.com/wasmCloud/wasmCloud" target="_blank" rel="noopener">wasmCloud ↗</a></h3>
+<div class="meta">CNCF Incubating · Mar 2025 – Present</div>
+<p>Work on CI reliability and on the plugin system in the wash runtime.</p>
+<ul>
+<li><a class="pr" href="https://github.com/wasmCloud/wasmCloud/issues/6160" target="_blank" rel="noopener"><b><span>Issue #6160 ↗</span><em class="now">In progress</em></b>Making the host signal an error when a timeout cuts a streaming HTTP response short</a></li>
+<li><a class="pr" href="https://github.com/wasmCloud/wasmCloud/pull/4361" target="_blank" rel="noopener"><b><span>PR #4361 ↗</span><em>Merged</em></b>Refactored GitHub Actions for contributors, cutting CI failures by 40%</a></li>
+<li><a class="pr" href="https://github.com/wasmCloud/wasmCloud/pull/5597" target="_blank" rel="noopener"><b><span>PR #5597 ↗</span><em>Merged</em></b>Warns when a plugin’s interface is already claimed by another plugin</a></li>
+</ul><div class="tech">Rust · GitHub Actions</div></article>
+</div></section>
+
+<style>
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:flex;justify-content:space-between;gap:4px 32px;padding:22px 0;border-bottom:1px dashed #555}
+.rows b{font-weight:600}.rows b a:hover{color:var(--hot)}.rows span{color:var(--dim);flex:none}.learn{display:inline-block;padding:10px 0;margin:-10px 0;color:var(--hot);font-weight:600}.learn:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1000px){.rows li{flex-direction:column}}
+/* newsletter: heading on the left, email field on the right */
+.sub{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:56px;align-items:center;margin-top:44px;padding:52px 48px;border:1px dashed #777;background:var(--bg)}
+.sub h3{margin:0 0 12px;font-size:clamp(26px,3vw,36px);line-height:1.2;font-weight:600}.sub>div>p{margin:0;color:#c4c4c4;max-width:46ch}
+.crop{height:96px;overflow:hidden}
+/* the filter turns Substack's white and teal into the site's dark and orange */
+.crop iframe{display:block;width:100%;height:360px;margin-top:-226px;border:0;background:#fafafa;color-scheme:light;filter:invert(.892) saturate(2.4)}
+.crop form>div{display:flex;padding-top:1px}.crop input{flex:1;height:42px;padding:0 14px;border:1px solid var(--hot);border-right:0;border-radius:8px 0 0 8px;background:#2f2f2f;color:var(--ink);font:16px Inter,system-ui,sans-serif}
+.crop input::placeholder{color:#a5a5a5;opacity:1}.crop input:focus{outline:2px solid var(--hot);outline-offset:1px}
+.crop button{height:42px;padding:0 20px;border:0;border-radius:0 8px 8px 0;background:var(--hot);color:#141414;font:600 15px Inter,system-ui,sans-serif;cursor:pointer}.crop button:hover{background:#ff7a50}
+.crop p{margin:14px 0 0;color:#a5a5a5;font:12.5px/1.35 Inter,system-ui,sans-serif;text-align:center}.crop p a{text-decoration:underline}
+@media(max-width:900px){.sub{grid-template-columns:minmax(0,1fr);gap:28px;padding:36px 24px;text-align:center}.sub>div>p{margin:0 auto}.crop{width:min(100%,400px);margin:0 auto}}
+@media(max-width:600px){.sub{padding:30px 14px 22px}}
+@media(max-width:416px){.crop{height:112px}.crop iframe{margin-top:-218px}}
+@media(max-width:350px){.crop{height:108px}.crop iframe{margin-top:-229px}}
+</style>
+<section id="talks"><h2>Talks</h2><ul class="rows">
+<li><b>Break It, Then Trace It: Observability for WebAssembly Backends on wasmCloud</b><span>SreDay Chennai 2K26 · <a class="learn" href="break-it-then-trace-it.html" aria-label="Learn more about Observability for WebAssembly Backends on wasmCloud">Learn ↗</a></span></li>
+<li><b>Beyond Containers: How wasmCloud is Redefining the Cloud-Native Stack</b><span>FromDevToOps · <a class="learn" href="beyond-containers.html" aria-label="Learn more about Beyond Containers: How wasmCloud is Redefining the Cloud-Native Stack">Learn ↗</a></span></li>
+<li><b>From Classroom to Codebase: Learnings from my journey in tech so far</b><span>FromDevToOps · <a class="learn" href="classroom-to-codebase.html" aria-label="Learn more about From Classroom to Codebase: Learnings from my journey in tech so far">Learn ↗</a></span></li>
+</ul></section>
+
+<section id="articles"><h2>Articles</h2><ul class="rows">
+<!-- ARTICLES:START -->
+<li data-date="2026-09-07"><b><a href="https://tierthree.substack.com/p/how-rust-manages-memory-without-garbage" target="_blank" rel="noopener">How Rust Manages Memory Without Garbage Collection ?</a></b><span>Substack · 7 Sep 2026 · <a class="learn" href="https://tierthree.substack.com/p/how-rust-manages-memory-without-garbage" target="_blank" rel="noopener" aria-label="Read How Rust Manages Memory Without Garbage Collection ?">Read ↗</a></span></li>
+<li data-date="2026-08-26"><b><a href="https://rabelmervin.substack.com/p/my-learnings-about-outbound-from" target="_blank" rel="noopener">My Learnings about Outbound from attending Clay Club!</a></b><span>Substack · 26 Aug 2026 · <a class="learn" href="https://rabelmervin.substack.com/p/my-learnings-about-outbound-from" target="_blank" rel="noopener" aria-label="Read My Learnings about Outbound from attending Clay Club!">Read ↗</a></span></li>
+<li data-date="2026-07-01"><b><a href="https://rabelmervin.substack.com/p/escaping-entropy-the-mechanics-of" target="_blank" rel="noopener">Escaping Entropy : The Mechanics of Software Career.</a></b><span>Substack · 1 Jul 2026 · <a class="learn" href="https://rabelmervin.substack.com/p/escaping-entropy-the-mechanics-of" target="_blank" rel="noopener" aria-label="Read Escaping Entropy : The Mechanics of Software Career.">Read ↗</a></span></li>
+<!-- ARTICLES:END -->
+</ul>
+<div class="sub" id="newsletter">
+<div><h3>Join the newsletter</h3><p>No-nonsense field notes for folks building what others build on. Straight to your inbox from Tier-3, my Substack.</p></div>
+<div class="crop"><form action="https://tierthree.substack.com/subscribe" method="get" target="_blank">
+<div><input id="email" type="email" name="email" required autocomplete="email" placeholder="Type your email..." aria-label="Your email"><button>Subscribe</button></div>
+<p>By subscribing you agree to <a href="https://tierthree.substack.com/tos" target="_blank" rel="noopener">Substack’s Terms of Use</a>, <a href="https://tierthree.substack.com/privacy" target="_blank" rel="noopener">our Privacy Policy</a> and <a href="https://substack.com/ccpa#personal-data-collected" target="_blank" rel="noopener">our Information collection notice</a></p></form></div>
+<script>
+{const box=document.querySelector('.crop');
+if(/(^|\.)(claudeusercontent\.com|claude\.ai)$/.test(location.hostname)){
+  // Claude's preview blocks forms from other sites: keep the form above, which opens Substack with the email filled in
+  box.firstElementChild.addEventListener('submit',e=>{e.preventDefault();const a=document.createElement('a');a.target='_blank';a.rel='noopener';a.href='https://tierthree.substack.com/subscribe?email='+encodeURIComponent(e.target.email.value);document.body.append(a);a.click();a.remove()});
+}else{
+  // everywhere else: Substack's own form, cropped to the email field and terms
+  box.innerHTML='<iframe src="https://tierthree.substack.com/embed" title="Subscribe to Tier-3, Rabel Mervin’s Substack newsletter" scrolling="no"></iframe>';
+}}
+</script></div></section>
+
+<style>
+footer{margin-top:72px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:36px 88px;padding:56px var(--pad);background:conic-gradient(#1a1b19 25%,#111210 0 50%,#1a1b19 0 75%,#111210 0) calc(50% + 80px) 0/320px 320px;border-top:1px dashed #555}
+footer strong{display:block;margin-bottom:8px;font-size:22px;font-weight:600}
+footer h3{margin:0 0 6px;font-size:16px;font-weight:500;color:var(--dim)}footer ul{list-style:none;margin:0;padding:0}
+footer a{display:inline-block;padding:8px 0}footer a:hover{color:var(--hot)}
+@media(max-width:700px){footer{grid-template-columns:1fr 1fr;gap:32px 24px}.say{grid-column:1/-1}}
+</style>
+<footer id="contact"><div class="say"><strong>Let’s build something.</strong><a href="mailto:rabelmervin@gmail.com">rabelmervin@gmail.com</a></div>
+<div><h3>Socials</h3><ul>
+<li><a href="https://www.youtube.com/@rabelmervin" target="_blank" rel="noopener">YouTube ↗</a></li>
+<li><a href="https://x.com/Rabeltwts" target="_blank" rel="noopener">Twitter ↗</a></li>
+<li><a href="https://www.linkedin.com/in/rabelmervin/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+</ul></div>
+<div><h3>Other</h3><ul>
+<li><a href="https://github.com/rabelmervin" target="_blank" rel="noopener">GitHub ↗</a></li>
+<li><a href="https://bsky.app/profile/rabelmervin.bsky.social" target="_blank" rel="noopener">Bluesky ↗</a></li>
+<li><a href="https://sessionize.com/rabelmervin/" target="_blank" rel="noopener">Sessionize ↗</a></li>
+<!-- EDIT: Credly: <li><a href="https://www.credly.com/users/YOUR-NAME/badges" target="_blank" rel="noopener">Credly ↗</a></li> -->
+</ul></div></footer>
+</body></html>

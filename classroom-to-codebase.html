@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From Classroom to Codebase | Rabel Mervin</title>
+<meta name="description" content="Learnings from my journey in tech so far.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="talk.css">
+</head><body>
+<div class="hero">
+<svg class="art" aria-hidden="true">
+<g class="tiles"><path fill="#272826" d="M-3 639h160v160h-160z"/><path fill="#2f302e" d="M-3 959h160v160h-160z"/><path fill="#191a18" d="M-3 1279h160v160h-160z"/><path fill="#272826" d="M157 -1h160v160h-160z"/><path fill="#2f302e" d="M157 799h160v160h-160z"/><path fill="#272826" d="M157 1119h160v160h-160z"/><path fill="#191a18" d="M317 159h160v160h-160z"/><path fill="#272826" d="M317 799h160v160h-160z"/><path fill="#191a18" d="M317 959h160v160h-160z"/><path fill="#2f302e" d="M317 1279h160v160h-160z"/><path fill="#272826" d="M477 1119h160v160h-160z"/><path fill="#272826" d="M637 -1h160v160h-160z"/><path fill="#191a18" d="M637 159h160v160h-160z"/><path fill="#272826" d="M637 479h160v160h-160z"/><path fill="#272826" d="M637 799h160v160h-160z"/><path fill="#191a18" d="M797 -1h160v160h-160z"/><path fill="#2f302e" d="M797 159h160v160h-160z"/><path fill="#272826" d="M797 319h160v160h-160z"/><path fill="#191a18" d="M797 479h160v160h-160z"/><path fill="#2f302e" d="M797 639h160v160h-160z"/><path fill="#191a18" d="M797 799h160v160h-160z"/><path fill="#272826" d="M957 -1h160v160h-160z"/><path fill="#191a18" d="M957 319h160v160h-160z"/><path fill="#272826" d="M957 639h160v160h-160z"/><path fill="#2f302e" d="M957 799h160v160h-160z"/><path fill="#2f302e" d="M1117 -1h160v160h-160z"/><path fill="#272826" d="M1117 159h160v160h-160z"/><path fill="#2f302e" d="M1117 319h160v160h-160z"/><path fill="#272826" d="M1117 479h160v160h-160z"/><path fill="#191a18" d="M1117 639h160v160h-160z"/><path fill="#272826" d="M1117 799h160v160h-160z"/><path fill="#2f302e" d="M1277 -1h160v160h-160z"/><path fill="#191a18" d="M1277 159h160v160h-160z"/><path fill="#2f302e" d="M1277 319h160v160h-160z"/><path fill="#2f302e" d="M1277 479h160v160h-160z"/><path fill="#191a18" d="M1277 639h160v160h-160z"/><path fill="#191a18" d="M1277 799h160v160h-160z"/><path fill="#272826" d="M1277 959h160v160h-160z"/><path fill="#272826" d="M1277 1119h160v160h-160z"/><path fill="#191a18" d="M1277 1279h160v160h-160z"/><path fill="#2f302e" d="M1437 -1h160v160h-160z"/><path fill="#191a18" d="M1437 159h160v160h-160z"/><path fill="#272826" d="M1437 319h160v160h-160z"/><path fill="#2f302e" d="M1437 639h160v160h-160z"/><path fill="#272826" d="M1437 799h160v160h-160z"/><path fill="#272826" d="M1437 959h160v160h-160z"/><path fill="#191a18" d="M1437 1279h160v160h-160z"/><path fill="#191a18" d="M1597 159h160v160h-160z"/><path fill="#2f302e" d="M1597 319h160v160h-160z"/><path fill="#2f302e" d="M1597 479h160v160h-160z"/><path fill="#191a18" d="M1597 639h160v160h-160z"/><path fill="#272826" d="M1597 799h160v160h-160z"/><path fill="#191a18" d="M1597 959h160v160h-160z"/><path fill="#191a18" d="M1597 1279h160v160h-160z"/><path fill="#272826" d="M1757 479h160v160h-160z"/><path fill="#272826" d="M1757 639h160v160h-160z"/><path fill="#191a18" d="M1757 799h160v160h-160z"/><path fill="#2f302e" d="M1757 1119h160v160h-160z"/><path fill="#272826" d="M1757 1279h160v160h-160z"/><path fill="#2f302e" d="M1917 -1h160v160h-160z"/><path fill="#191a18" d="M1917 159h160v160h-160z"/><path fill="#272826" d="M1917 319h160v160h-160z"/><path fill="#191a18" d="M1917 479h160v160h-160z"/><path fill="#272826" d="M1917 639h160v160h-160z"/><path fill="#272826" d="M1917 799h160v160h-160z"/><path fill="#2f302e" d="M1917 959h160v160h-160z"/><path fill="#2f302e" d="M2077 -1h160v160h-160z"/><path fill="#272826" d="M2077 159h160v160h-160z"/><path fill="#2f302e" d="M2077 319h160v160h-160z"/><path fill="#191a18" d="M2077 479h160v160h-160z"/><path fill="#272826" d="M2077 799h160v160h-160z"/><path fill="#272826" d="M2077 959h160v160h-160z"/><path fill="#272826" d="M2077 1119h160v160h-160z"/><path fill="#191a18" d="M2077 1279h160v160h-160z"/><path fill="#272826" d="M2237 -1h160v160h-160z"/><path fill="#191a18" d="M2237 479h160v160h-160z"/><path fill="#2f302e" d="M2237 799h160v160h-160z"/><path fill="#272826" d="M2237 1119h160v160h-160z"/><path fill="#2f302e" d="M2237 1279h160v160h-160z"/><path fill="#272826" d="M2397 479h160v160h-160z"/><path fill="#272826" d="M2397 639h160v160h-160z"/><path fill="#2f302e" d="M2397 959h160v160h-160z"/><path fill="#2f302e" d="M2397 1119h160v160h-160z"/><path fill="#2f302e" d="M2397 1279h160v160h-160z"/><path fill="#2f302e" d="M2557 -1h160v160h-160z"/><path fill="#191a18" d="M2557 319h160v160h-160z"/><path fill="#272826" d="M2557 479h160v160h-160z"/><path fill="#272826" d="M2557 639h160v160h-160z"/><path fill="#272826" d="M2557 799h160v160h-160z"/><path fill="#272826" d="M2557 1119h160v160h-160z"/><path fill="#272826" d="M2557 1279h160v160h-160z"/></g>
+<path fill="none" stroke="#484a46" stroke-dasharray="5 5" d="M157 0V1500 M317 0V1500 M477 0V1500 M637 0V1500 M797 0V1500 M957 0V1500 M1117 0V1500 M1277 0V1500 M1437 0V1500 M1597 0V1500 M1757 0V1500 M1917 0V1500 M2077 0V1500 M2237 0V1500 M2397 0V1500 M2557 0V1500 M0 159H2800 M0 319H2800 M0 479H2800 M0 639H2800 M0 799H2800 M0 959H2800 M0 1119H2800 M0 1279H2800"/>
+<path fill="none" stroke="#464844" stroke-width="1.5" d="M-20 350L2780 -6551 M-20 350L2780 -1735 M-20 350L2780 -624 M-20 350L2780 1167 M-20 350L2780 2192 M-20 350L2780 6273 M-20 350L478 153M-20 350L797 479M-20 350L957 159"/>
+<g class="nodes"><path fill="#f4511e" d="M469 144h18v18h-18z"/><path fill="#6a6b68" d="M788 470h18v18h-18z"/><path fill="#5a5b58" d="M948 150h18v18h-18z"/></g></svg>
+<header><a class="logo" href="index.html">Rabel Mervin<i>.</i></a>
+<nav aria-label="Main"><a href="index.html#open-source">Open Source</a><a href="index.html#talks">Talks</a><a href="index.html#articles">Articles</a><a href="index.html#contact">Contact</a></nav></header>
+<div class="title"><p>FromDevToOps Community · TechnoRUCS, Chennai</p><h1>From Classroom to Codebase</h1><p class="sub">Learnings from my journey in tech so far.</p>
+<a class="out" href="https://sessionize.com/s/rabelmervin/from-classroom-to-codebase-learnings-from-my-journ/202140" target="_blank" rel="noopener">View on Sessionize ↗</a>
+<a class="out get" href="classroom-to-codebase.pptx" download>Download PPTX ↓</a></div>
+</div>
+
+<div class="body"><nav class="toc" aria-label="Contents"><strong>Contents</strong>
+<a href="#agenda">Agenda</a>
+<a href="#problem">The problem: what I experienced, like many students</a>
+<a href="#discrimination">What discriminations do students usually face?</a>
+<a href="#approach">How I approached my journey</a>
+<a href="#antidote">The antidote: things that made my approach work</a>
+<a href="#failures">The approach worked, but not without failures</a>
+<a href="#silver-lining">Every cloud has a silver lining</a>
+<a href="#alkmaar">Alkmaar story: learnings from my internship</a>
+<a href="#freshers">What companies ask from freshers</a>
+<a href="#underrated">Underrated: tech communities &amp; open source</a>
+<a href="#action">Action items</a>
+</nav>
+<article>
+<div class="reel" tabindex="0" role="region" aria-label="Photos from the FromDevToOps meetup. Moves by itself and stops while you point at it.">
+<figure><img src="classroom-1.jpg" width="1280" height="960" alt="Rabel Mervin speaking into a microphone beside a slide about the problems students face"></figure>
+<figure><img src="classroom-2.jpg" width="1280" height="960" alt="Rabel Mervin introducing himself to a room full of attendees"></figure>
+<figure><img src="classroom-3.jpg" width="1280" height="960" alt="Rabel Mervin speaking beside the From Classroom to Codebase title slide"></figure>
+<!-- the same photos again, so the loop has no gap -->
+<figure aria-hidden=true><img src="classroom-1.jpg" width="1280" height="960" alt=""></figure>
+<figure aria-hidden=true><img src="classroom-2.jpg" width="1280" height="960" alt=""></figure>
+<figure aria-hidden=true><img src="classroom-3.jpg" width="1280" height="960" alt=""></figure></div>
+<script>
+{const reel=document.querySelector('.reel'),SPEED=45; // pixels per second
+const shots=reel.children,half=()=>shots[shots.length/2].offsetLeft-shots[0].offsetLeft;
+let pos=0,last=0,over=false,focus=false,touch=false,seen=true,timer;
+reel.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')over=true});
+reel.addEventListener('pointerleave',()=>{over=false});
+reel.addEventListener('focus',()=>{focus=reel.matches(':focus-visible')});
+reel.addEventListener('blur',()=>{focus=false});
+// on a phone: stops while touched, and starts again shortly after
+reel.addEventListener('touchstart',()=>{touch=true;clearTimeout(timer)},{passive:true});
+for(const t of['touchend','touchcancel'])reel.addEventListener(t,()=>{clearTimeout(timer);timer=setTimeout(()=>{touch=false},1800)},{passive:true});
+new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(reel);
+const step=now=>{const dt=Math.min(now-last,60);last=now;
+  if(over||focus||touch)pos=reel.scrollLeft;
+  else if(seen){pos+=SPEED*dt/1000;const h=half();if(h>0&&pos>=h)pos-=h;reel.scrollLeft=pos}
+  requestAnimationFrame(step)};
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(step)}
+</script>
+<section id="agenda"><h2>Agenda</h2>
+<ol><li>The problem students face</li><li>How I approached my journey</li><li>Failures and the silver lining</li><li>Learnings from my internship in Alkmaar</li><li>What companies ask from freshers</li><li>Open source and action items</li></ol>
+</section>
+
+<section id="problem"><h2>The problem: what I experienced, like many students</h2>
+<div class="pair"><img class="sketch" src="student-puzzled.png" width="348" height="420" alt="Sketch of a student scratching their head"><ol class="big3">
+<li><b>What am I told to do?</b>Follow the syllabus for 4 years and wait for placements.</li>
+<li><b>I don’t know what I don’t know</b>Lack of exposure to how tech really works: hiring, skills, roles.</li>
+<li><b>Am I even moving in the right direction?</b>Constant self-doubt and lack of guidance and support.</li></ol></div>
+</section>
+
+<section id="discrimination"><h2>What discriminations do students usually face?</h2>
+<div class="cards"><div><h3>College</h3><p>Not from an IIT or any Ivy League university</p></div><div><h3>Marks</h3><p>Not having the required CGPA</p></div><div><h3>Campus</h3><p>Good companies not visiting your campus</p></div></div>
+<p class="ask"><span>Even if I somehow figured out things…</span>How do I become good enough to prove myself to the job market?</p>
+</section>
+
+<section id="approach"><h2>How I approached my journey</h2>
+<figure><ol class="funnel" reversed><li class="on">UVP<small>unique value proposition</small></li><li>Network &amp; Create Visibility</li><li>Build Credibility</li><li>Specialise</li><li>Explore</li></ol><figcaption>Read it from the bottom up: start by exploring, and work towards what makes you unique.</figcaption></figure>
+</section>
+
+<section id="antidote"><h2>The antidote: things that made my approach work</h2>
+<figure><ol class="chain"><li>Curiosity</li><li>Internet</li><li>Self drive</li><li>Open source</li></ol></figure>
+<div class="cards two"><div><h3>Curiosity</h3><ul><li>Curiosity made me ask “how does this work?” instead of waiting to be taught</li><li>It pushed me to go looking for answers on my own</li></ul></div>
+<div><h3>Internet</h3><ul><li>That curiosity led me to the internet, my main source of information</li><li>Tutorials, docs and communities gave me enough knowledge to start acting</li></ul></div>
+<div><h3>Self drive</h3><ul><li>With that knowledge, I took action myself without waiting for instructions</li><li>Building, failing and fixing taught me more than any lecture</li></ul></div>
+<div><h3>Open source</h3><ul><li>I channeled that action into open source, the right place for it</li><li>Contributing let me apply my skills on real projects and learn from other developers</li></ul></div></div>
+</section>
+
+<section id="failures"><h2>The approach worked, but not without failures</h2>
+<div class="pair"><img class="sketch" src="student-reading.png" width="406" height="420" alt="Sketch of a person reading a book"><ol><li>I applied to several internships.</li><li>I never even heard back from most of them.</li><li>I attended an interview on 30 December 2025 and was rejected on 1 January 2026 (yes, on New Year morning).</li></ol></div>
+</section>
+
+<section id="silver-lining"><h2>Every cloud has a silver lining</h2>
+<div class="pair"><img class="sketch" src="student-idea.png" width="193" height="420" alt="Sketch of a person with a lightbulb idea"><ul><li>Despite the failed applications and interviews, an opportunity I never expected found me.</li>
+<li>I was approached directly by Betty Blocks, a Dutch software company, just one week after getting rejected on 1 January.</li>
+<li>The rejections felt like dead ends at the time, but they were not the end of the story.</li>
+<li>Staying curious and keeping my work visible kept me ready when it came.</li></ul></div>
+</section>
+
+<section id="alkmaar"><h2>Alkmaar story: learnings from my internship</h2>
+<div class="pair photo"><ol class="big3">
+<li><b>Communication matters more than any skill</b>Skills can be learned on the job. Clear, honest communication is what makes a team work.</li>
+<li><b>Ask for feedback, and ask when you are stuck</b>Don’t hesitate. Asking early saves time and shows that you care about getting it right.</li>
+<li><b>Be proactive</b>Don’t wait to be told what to do. Take initiative, pick up tasks and follow them through.</li>
+<li><b>Don’t be afraid to make mistakes</b>Mistakes are part of learning. What matters is owning them and fixing them quickly.</li>
+<li><b>Company culture is underrated</b>The people and the way a team works shape your growth as much as the work itself.</li></ol>
+<figure><img class="" src="alkmaar.jpg" width="506" height="606" alt="Alkmaar cheese market with carriers in white and green hats"><figcaption>Alkmaar is a historic city in North Holland, north of Amsterdam, best known for its traditional cheese market.</figcaption></figure></div>
+</section>
+
+<section id="freshers"><h2>What companies ask from freshers</h2>
+<div class="cards"><div><h3>Proof of work</h3><p>A resume becomes a formality when your actions speak as evidence.</p></div>
+<div><h3>Outcomes &gt; Talking</h3><p>Can you bring results and value to the table?</p></div>
+<div><h3>Fundamentals</h3><p>Strong basics in coding and problem-solving matter more than any one tool.</p></div>
+<div><h3>Willingness to learn</h3><p>Curiosity and the will to keep learning matter more than what you already know.</p></div>
+<div><h3>AI proficiency</h3><p>Using AI tools well to learn and build faster, while understanding what they produce.</p></div></div>
+</section>
+
+<section id="underrated"><h2>Underrated: tech communities &amp; open source</h2>
+<div class="cards two"><div><h3>Why it’s underrated</h3><ul><li>It is rarely listed in a job description or taught in a course.</li><li>Many students feel they are not good enough to contribute, so they never start.</li></ul></div>
+<div class="on"><h3>Why it’s a game changer</h3><ul><li>It is real proof of work that anyone can see.</li><li>You learn from experienced people through code reviews and discussions.</li><li>Visible work and a network mean opportunities can find you.</li></ul></div></div>
+</section>
+
+<section id="action"><h2>Action items</h2>
+<ol><li>Go to the CNCF Landscape: <a href="https://landscape.cncf.io/" target="_blank" rel="noopener">landscape.cncf.io</a></li><li>Pick a project of your own interest and contribute</li><li>Write about your work as blogs</li><li>Create content and learn in public (ask for feedback too!)</li><li>Give talks at conferences</li></ol>
+<a class="repo" href="https://qrfy.io/SonN_9bf29" target="_blank" rel="noopener"><b>Frameworks for career in SaaS ↗</b><span>The resource behind the QR code in the slides.</span></a>
+</section>
+</article></div>
+
+<div class="more"><h2>More talks</h2>
+<a href="break-it-then-trace-it.html"><span>Break It, Then Trace It: Observability for WebAssembly Backends on wasmCloud</span><span>→</span></a>
+<a href="beyond-containers.html"><span>Beyond Containers: How wasmCloud is Redefining the Cloud-Native Stack</span><span>→</span></a>
+</div>
+
+<footer id="contact"><div class="say"><strong>Let’s build something.</strong><a href="mailto:rabelmervin@gmail.com">rabelmervin@gmail.com</a></div>
+<div><h3>Socials</h3><ul>
+<li><a href="https://www.youtube.com/@rabelmervin" target="_blank" rel="noopener">YouTube ↗</a></li>
+<li><a href="https://x.com/Rabeltwts" target="_blank" rel="noopener">Twitter ↗</a></li>
+<li><a href="https://www.linkedin.com/in/rabelmervin/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+</ul></div>
+<div><h3>Other</h3><ul>
+<li><a href="https://github.com/rabelmervin" target="_blank" rel="noopener">GitHub ↗</a></li>
+<li><a href="https://bsky.app/profile/rabelmervin.bsky.social" target="_blank" rel="noopener">Bluesky ↗</a></li>
+<li><a href="https://sessionize.com/rabelmervin/" target="_blank" rel="noopener">Sessionize ↗</a></li>
+<!-- EDIT: Credly: <li><a href="https://www.credly.com/users/YOUR-NAME/badges" target="_blank" rel="noopener">Credly ↗</a></li> -->
+</ul></div></footer>
+</body></html>

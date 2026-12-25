@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Break It, Then Trace It | Rabel Mervin</title>
+<meta name="description" content="Observability for WebAssembly backends on wasmCloud. Run other people’s code in a sandbox, break it on purpose, and find out whose fault it is from one trace.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="talk.css">
+</head><body>
+<div class="hero">
+<svg class="art" aria-hidden="true">
+<g class="tiles"><path fill="#272826" d="M-3 639h160v160h-160z"/><path fill="#2f302e" d="M-3 959h160v160h-160z"/><path fill="#191a18" d="M-3 1279h160v160h-160z"/><path fill="#272826" d="M157 -1h160v160h-160z"/><path fill="#2f302e" d="M157 799h160v160h-160z"/><path fill="#272826" d="M157 1119h160v160h-160z"/><path fill="#191a18" d="M317 159h160v160h-160z"/><path fill="#272826" d="M317 799h160v160h-160z"/><path fill="#191a18" d="M317 959h160v160h-160z"/><path fill="#2f302e" d="M317 1279h160v160h-160z"/><path fill="#272826" d="M477 1119h160v160h-160z"/><path fill="#272826" d="M637 -1h160v160h-160z"/><path fill="#191a18" d="M637 159h160v160h-160z"/><path fill="#272826" d="M637 479h160v160h-160z"/><path fill="#272826" d="M637 799h160v160h-160z"/><path fill="#191a18" d="M797 -1h160v160h-160z"/><path fill="#2f302e" d="M797 159h160v160h-160z"/><path fill="#272826" d="M797 319h160v160h-160z"/><path fill="#191a18" d="M797 479h160v160h-160z"/><path fill="#2f302e" d="M797 639h160v160h-160z"/><path fill="#191a18" d="M797 799h160v160h-160z"/><path fill="#272826" d="M957 -1h160v160h-160z"/><path fill="#191a18" d="M957 319h160v160h-160z"/><path fill="#272826" d="M957 639h160v160h-160z"/><path fill="#2f302e" d="M957 799h160v160h-160z"/><path fill="#2f302e" d="M1117 -1h160v160h-160z"/><path fill="#272826" d="M1117 159h160v160h-160z"/><path fill="#2f302e" d="M1117 319h160v160h-160z"/><path fill="#272826" d="M1117 479h160v160h-160z"/><path fill="#191a18" d="M1117 639h160v160h-160z"/><path fill="#272826" d="M1117 799h160v160h-160z"/><path fill="#2f302e" d="M1277 -1h160v160h-160z"/><path fill="#191a18" d="M1277 159h160v160h-160z"/><path fill="#2f302e" d="M1277 319h160v160h-160z"/><path fill="#2f302e" d="M1277 479h160v160h-160z"/><path fill="#191a18" d="M1277 639h160v160h-160z"/><path fill="#191a18" d="M1277 799h160v160h-160z"/><path fill="#272826" d="M1277 959h160v160h-160z"/><path fill="#272826" d="M1277 1119h160v160h-160z"/><path fill="#191a18" d="M1277 1279h160v160h-160z"/><path fill="#2f302e" d="M1437 -1h160v160h-160z"/><path fill="#191a18" d="M1437 159h160v160h-160z"/><path fill="#272826" d="M1437 319h160v160h-160z"/><path fill="#2f302e" d="M1437 639h160v160h-160z"/><path fill="#272826" d="M1437 799h160v160h-160z"/><path fill="#272826" d="M1437 959h160v160h-160z"/><path fill="#191a18" d="M1437 1279h160v160h-160z"/><path fill="#191a18" d="M1597 159h160v160h-160z"/><path fill="#2f302e" d="M1597 319h160v160h-160z"/><path fill="#2f302e" d="M1597 479h160v160h-160z"/><path fill="#191a18" d="M1597 639h160v160h-160z"/><path fill="#272826" d="M1597 799h160v160h-160z"/><path fill="#191a18" d="M1597 959h160v160h-160z"/><path fill="#191a18" d="M1597 1279h160v160h-160z"/><path fill="#272826" d="M1757 479h160v160h-160z"/><path fill="#272826" d="M1757 639h160v160h-160z"/><path fill="#191a18" d="M1757 799h160v160h-160z"/><path fill="#2f302e" d="M1757 1119h160v160h-160z"/><path fill="#272826" d="M1757 1279h160v160h-160z"/><path fill="#2f302e" d="M1917 -1h160v160h-160z"/><path fill="#191a18" d="M1917 159h160v160h-160z"/><path fill="#272826" d="M1917 319h160v160h-160z"/><path fill="#191a18" d="M1917 479h160v160h-160z"/><path fill="#272826" d="M1917 639h160v160h-160z"/><path fill="#272826" d="M1917 799h160v160h-160z"/><path fill="#2f302e" d="M1917 959h160v160h-160z"/><path fill="#2f302e" d="M2077 -1h160v160h-160z"/><path fill="#272826" d="M2077 159h160v160h-160z"/><path fill="#2f302e" d="M2077 319h160v160h-160z"/><path fill="#191a18" d="M2077 479h160v160h-160z"/><path fill="#272826" d="M2077 799h160v160h-160z"/><path fill="#272826" d="M2077 959h160v160h-160z"/><path fill="#272826" d="M2077 1119h160v160h-160z"/><path fill="#191a18" d="M2077 1279h160v160h-160z"/><path fill="#272826" d="M2237 -1h160v160h-160z"/><path fill="#191a18" d="M2237 479h160v160h-160z"/><path fill="#2f302e" d="M2237 799h160v160h-160z"/><path fill="#272826" d="M2237 1119h160v160h-160z"/><path fill="#2f302e" d="M2237 1279h160v160h-160z"/><path fill="#272826" d="M2397 479h160v160h-160z"/><path fill="#272826" d="M2397 639h160v160h-160z"/><path fill="#2f302e" d="M2397 959h160v160h-160z"/><path fill="#2f302e" d="M2397 1119h160v160h-160z"/><path fill="#2f302e" d="M2397 1279h160v160h-160z"/><path fill="#2f302e" d="M2557 -1h160v160h-160z"/><path fill="#191a18" d="M2557 319h160v160h-160z"/><path fill="#272826" d="M2557 479h160v160h-160z"/><path fill="#272826" d="M2557 639h160v160h-160z"/><path fill="#272826" d="M2557 799h160v160h-160z"/><path fill="#272826" d="M2557 1119h160v160h-160z"/><path fill="#272826" d="M2557 1279h160v160h-160z"/></g>
+<path fill="none" stroke="#484a46" stroke-dasharray="5 5" d="M157 0V1500 M317 0V1500 M477 0V1500 M637 0V1500 M797 0V1500 M957 0V1500 M1117 0V1500 M1277 0V1500 M1437 0V1500 M1597 0V1500 M1757 0V1500 M1917 0V1500 M2077 0V1500 M2237 0V1500 M2397 0V1500 M2557 0V1500 M0 159H2800 M0 319H2800 M0 479H2800 M0 639H2800 M0 799H2800 M0 959H2800 M0 1119H2800 M0 1279H2800"/>
+<path fill="none" stroke="#464844" stroke-width="1.5" d="M-20 350L2780 -6551 M-20 350L2780 -1735 M-20 350L2780 -624 M-20 350L2780 1167 M-20 350L2780 2192 M-20 350L2780 6273 M-20 350L478 153M-20 350L797 479M-20 350L957 159"/>
+<g class="nodes"><path fill="#f4511e" d="M469 144h18v18h-18z"/><path fill="#6a6b68" d="M788 470h18v18h-18z"/><path fill="#5a5b58" d="M948 150h18v18h-18z"/></g></svg>
+<header><a class="logo" href="index.html">Rabel Mervin<i>.</i></a>
+<nav aria-label="Main"><a href="index.html#open-source">Open Source</a><a href="index.html#talks">Talks</a><a href="index.html#articles">Articles</a><a href="index.html#contact">Contact</a></nav></header>
+<div class="title"><p>SREday Chennai 2026 · Hexaware Technologies, Siruseri</p><h1>Break It, Then Trace It</h1><p class="sub">Observability for WebAssembly backends on wasmCloud. Run other people’s code in a sandbox, break it on purpose, and find out whose fault it is from one trace.</p>
+<a class="out" href="https://sessionize.com/s/rabelmervin/break-it-then-trace-it-observability-for-webassemb/202141" target="_blank" rel="noopener">View on Sessionize ↗</a>
+<a class="out get" href="break-it-then-trace-it.pptx" download>Download PPTX ↓</a></div>
+</div>
+
+<div class="body"><nav class="toc" aria-label="Contents"><strong>Contents</strong>
+<a href="#so-far">Cloud native so far</a>
+<a href="#cost">What containers cost you</a>
+<a href="#wasm">What is Wasm?</a>
+<a href="#big-deal">Why it’s a big deal</a>
+<a href="#heading">Where cloud native is heading</a>
+<a href="#wasmcloud">wasmCloud, the Kubernetes of WebAssembly</a>
+<a href="#build">Container vs component build</a>
+<a href="#game">Why observability is a different game</a>
+<a href="#places">Three places to collect telemetry</a>
+<a href="#bridge">wasi:otel, and why you need a bridge</a>
+<a href="#pattern">The tracing pattern</a>
+<a href="#code">The code</a>
+<a href="#lessons">Lessons we learnt</a>
+</nav>
+<article>
+<div class="reel" tabindex="0" role="region" aria-label="Photos from SREday Chennai. Moves by itself and stops while you point at it.">
+<figure><img src="sreday-1.jpg" width="720" height="960" alt="Rabel Mervin speaking in front of a screen, holding a clicker"></figure>
+<figure><img src="sreday-2.jpg" width="1280" height="960" alt="Rabel Mervin presenting to a seated audience in a conference room"></figure>
+<figure><img src="sreday-3.jpg" width="720" height="960" alt="Rabel Mervin speaking in front of his Who Am I slide"></figure>
+<figure><img src="sreday-4.jpg" width="1280" height="960" alt="Rabel Mervin seen from behind, facing the audience"></figure>
+<figure><img src="sreday-5.jpg" width="1282" height="960" alt="Group photo of attendees and organisers in front of the SREday screen"></figure>
+<!-- the same photos again, so the loop has no gap -->
+<figure aria-hidden=true><img src="sreday-1.jpg" width="720" height="960" alt=""></figure>
+<figure aria-hidden=true><img src="sreday-2.jpg" width="1280" height="960" alt=""></figure>
+<figure aria-hidden=true><img src="sreday-3.jpg" width="720" height="960" alt=""></figure>
+<figure aria-hidden=true><img src="sreday-4.jpg" width="1280" height="960" alt=""></figure>
+<figure aria-hidden=true><img src="sreday-5.jpg" width="1282" height="960" alt=""></figure></div>
+<script>
+{const reel=document.querySelector('.reel'),SPEED=45; // pixels per second
+const shots=reel.children,half=()=>shots[shots.length/2].offsetLeft-shots[0].offsetLeft;
+let pos=0,last=0,over=false,focus=false,touch=false,seen=true,timer;
+reel.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')over=true});
+reel.addEventListener('pointerleave',()=>{over=false});
+reel.addEventListener('focus',()=>{focus=reel.matches(':focus-visible')});
+reel.addEventListener('blur',()=>{focus=false});
+// on a phone: stops while touched, and starts again shortly after
+reel.addEventListener('touchstart',()=>{touch=true;clearTimeout(timer)},{passive:true});
+for(const t of['touchend','touchcancel'])reel.addEventListener(t,()=>{clearTimeout(timer);timer=setTimeout(()=>{touch=false},1800)},{passive:true});
+new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(reel);
+const step=now=>{const dt=Math.min(now-last,60);last=now;
+  if(over||focus||touch)pos=reel.scrollLeft;
+  else if(seen){pos+=SPEED*dt/1000;const h=half();if(h>0&&pos>=h)pos-=h;reel.scrollLeft=pos}
+  requestAnimationFrame(step)};
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(step)}
+</script>
+<section id="so-far"><h2>Cloud native so far</h2>
+<p class="big">Each step handed more of the stack to the platform.</p>
+<figure><div class="stack three"><div><b>PC</b><span class="you">Apps</span><span class="you">Libs</span><span class="you tall">OS</span><span>Computer</span></div><div><b>Cloud</b><span class="you">Apps</span><span class="you">Libs</span><span class="you">OS</span><span>Hypervisor</span><span>Computer</span></div><div><b>Container</b><span class="you">Apps</span><span class="you">Libs</span><span>Kernel (Docker)</span><span>Hypervisor</span><span>Computer</span></div></div><div class="axis"><span>Tightly coupled</span><i></i><span>Declarative</span></div><figcaption>Orange is provided by the developer. Grey is provided by the device or platform.</figcaption></figure>
+<ul><li><b>PC.</b> You looked after everything above the hardware: the app, its libraries and the operating system.</li>
+<li><b>Cloud.</b> Virtual machines took the hardware away, but you still shipped and patched an OS.</li>
+<li><b>Container.</b> The kernel became shared, so you ship only the app and its libraries.</li></ul>
+</section>
+
+<section id="cost"><h2>What containers cost you</h2>
+<p>Containers got us a long way, but they come at a price:</p>
+<div class="cards two"><div><h3>Slow to scale</h3><p>Pulling big images and booting full processes delays extra capacity when you need it most.</p></div>
+<div><h3>Architecture lock-in</h3><p>An image is built for one CPU type, so amd64 and arm64 each need their own build.</p></div>
+<div><h3>Heavy footprint</h3><p>Bundled OS layers push images to hundreds of megabytes, sometimes gigabytes.</p></div>
+<div><h3>High memory overhead</h3><p>Every container repeats its own OS structures, so thousands of them strain host memory.</p></div></div>
+<p>In 2019 Solomon Hykes, who co-founded Docker, said that Docker wouldn’t have been needed if Wasm and WASI had existed in 2008.</p>
+</section>
+
+<section id="wasm"><h2>What is Wasm?</h2>
+<p>WebAssembly is a compact binary format that many languages can compile to. It runs on a small virtual machine, in web clients and in server applications.</p>
+<ul><li><b>Born in the browser.</b> It was built to run compiled code at near-native speed on web pages.</li>
+<li><b>Now beyond it.</b> It is also an embedded runtime for servers, edge devices and the cloud.</li></ul>
+</section>
+
+<section id="big-deal"><h2>Why it’s a big deal</h2>
+<ul><li><b>Portable.</b> One binary runs across CPUs, operating systems and browsers.</li>
+<li><b>Secure.</b> Everything is denied by default. A component gets only the access it is given.</li>
+<li><b>Loosely coupled.</b> An app asks for a capability, such as key-value storage, not for one specific library.</li>
+<li><b>Efficient and fast.</b> Near-native speed, and far quicker cold starts than a container.</li>
+<li><b>Polyglot.</b> Use Rust, Go or your own language, and reuse libraries.</li></ul>
+</section>
+
+<section id="heading"><h2>Where cloud native is heading</h2>
+<p class="big">WebAssembly adds a new abstraction: the host.</p>
+<figure><div class="stack"><div><b>PC</b><span class="you">Apps</span><span class="you">Libs</span><span class="you tall">OS</span><span>Computer</span></div><div><b>Cloud</b><span class="you">Apps</span><span class="you">Libs</span><span class="you">OS</span><span>Hypervisor</span><span>Computer</span></div><div><b>Container</b><span class="you">Apps</span><span class="you">Libs</span><span>Kernel (Docker)</span><span>Hypervisor</span><span>Computer</span></div><div><b>WebAssembly</b><span class="you">Apps</span><span class="you">Libs</span><span>Wasm host</span><span>OS</span><span>Device</span></div></div><div class="axis"><span>Tightly coupled</span><i></i><span>Declarative</span></div><figcaption>Orange is provided by the developer. Grey is provided by the device or platform.</figcaption></figure>
+<p>You still bring your app and its libraries. The Wasm host sits between them and the OS, so the same component runs on any device that has a host.</p>
+</section>
+
+<section id="wasmcloud"><h2>wasmCloud, the Kubernetes of WebAssembly</h2>
+<p>wasmCloud is an open source CNCF project that runs WebAssembly components across any cloud, Kubernetes or edge. You declare what should run, and it is distributed by default.</p>
+<table><thead><tr><th>Part</th><th>What it does</th></tr></thead><tbody>
+<tr><td>Components</td><td>Your small, portable Wasm apps</td></tr>
+<tr><td>Capabilities</td><td>HTTP, key-value and messaging, linked at runtime</td></tr>
+<tr><td>Hosts</td><td>Run the components in the cloud, on Kubernetes or at the edge</td></tr></tbody></table>
+</section>
+
+<section id="build"><h2>Container vs component build</h2>
+<p>A container needs two builds and carries OS layers with it. A component needs one build and is a single file.</p>
+<figure class="build">
+<div><b>Container</b><ol><li>Rust code</li><li><code>cargo build --release</code></li><li>Rust binary</li><li><code>docker build</code></li><li class="end">Image<small>binary + OS layers</small></li></ol></div>
+<div><b>Component</b><ol><li>Rust code</li><li><code>cargo build --target wasm32-wasip2 --release</code></li><li class="end">Component<small>one portable .wasm file</small></li></ol></div></figure>
+</section>
+
+<section id="game"><h2>Why observability is a different game</h2>
+<p class="big">You get paged at 3 a.m.: “checkout is slow”. There is no pod to look at. So whose code is it?</p>
+<ol><li><b>Closed sandbox.</b> There is no process to attach to, and telemetry has to be granted like any other access.</li>
+<li><b>Short lifespans.</b> Components start in milliseconds and disappear, so you follow the request, not the instance.</li>
+<li><b>Build time only.</b> Anything you want inside a component has to be compiled in.</li>
+<li><b>The host sees the edges.</b> Every call crosses the host, so you can watch the edges without touching component code.</li></ol>
+</section>
+
+<section id="places"><h2>Three places to collect telemetry</h2>
+<figure class="places"><div class="host"><b>Host <i>3</i></b><div><span>Wasm component <i>2</i></span><em><i>1</i>↔</em><span>Wasm component</span></div></div></figure>
+<div class="cards"><div><h3>1. Between</h3><p>Calls that cross the boundary between a component and the host.</p></div>
+<div><h3>2. Inside</h3><p>Instrumentation compiled into the component itself.</p></div>
+<div><h3>3. Outside</h3><p>What the host sees and exports on its own.</p></div></div>
+</section>
+
+<section id="bridge"><h2>wasi:otel, and why you need a bridge</h2>
+<p><code>wasi:otel</code> is a WASI proposal that gives components a standard OpenTelemetry interface for traces, metrics and logs. The component passes telemetry to the host, and the host exports it. Spans made inside link to the host’s spans, so the trace stays in one piece.</p>
+<p>Why not use the usual OpenTelemetry setup? Because only half of it works in a sandbox:</p>
+<table><thead><tr><th>Half</th><th>Its job</th><th>Works inside a component?</th></tr></thead><tbody>
+<tr><td>API + SDK</td><td>Creates spans and logs, with IDs, timing, attributes, sampling and context</td><td><b>Yes.</b> It is pure Rust and compiles to <code>wasm32-wasip2</code></td></tr>
+<tr><td>Exporter</td><td>Batches the data and sends it to a collector over OTLP</td><td><b>Not as it is.</b> It needs the network, an async runtime and background threads</td></tr></tbody></table>
+<p>A component can only reach what the host allows, and it has none of those three by default. So we keep the SDK and replace the exporter.</p>
+</section>
+
+<section id="pattern"><h2>The tracing pattern</h2>
+<figure><div class="scroll" tabindex="0" role="region" aria-label="Tracing pattern diagram"><svg class="flow" viewBox="0 0 872 600" role="img" aria-label="A client request reaches the host’s HTTP server, which invokes the component. The component’s tracer creates a span whose parent is the host’s current span. A span and log processor passes spans and logs to wasi:otel in the host, which sends them in batches to the OTel Collector, then to trace, log and metrics stores and dashboards."><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path class="tip" d="M0 0 8 4 0 8z"/></marker></defs><rect class="zone" x="120" y="16" width="530" height="574"/><text x="140" y="42">WebAssembly host, wasi:otel enabled</text>
+<rect class="comp" x="140" y="175" width="490" height="325"/><text x="158" y="202">Your component</text>
+<rect class="" x="2" y="60" width="90" height="60"/><text class="" x="47.0" y="95.0" text-anchor="middle">Client</text>
+<rect class="" x="140" y="60" width="170" height="60"/><text class="" x="225.0" y="87.0" text-anchor="middle">HTTP server</text><text class="s " x="225.0" y="105.0" text-anchor="middle">host span</text>
+<rect class="hot" x="350" y="60" width="280" height="60"/><text class="hot" x="490.0" y="87.0" text-anchor="middle">wasi:otel</text><text class="s hot" x="490.0" y="105.0" text-anchor="middle">on-start · on-end · on-emit</text>
+<rect class="hot" x="350" y="215" width="160" height="52"/><text class="hot" x="430.0" y="238.0" text-anchor="middle">Processor</text><text class="s hot" x="430.0" y="256.0" text-anchor="middle">spans + logs</text>
+<rect class="" x="160" y="340" width="120" height="55"/><text class="" x="220.0" y="372.5" text-anchor="middle">Tracer</text>
+<rect class="" x="350" y="340" width="160" height="55"/><text class="" x="430.0" y="364.5" text-anchor="middle">Span</text><text class="s " x="430.0" y="382.5" text-anchor="middle">your operation</text>
+<rect class="" x="526" y="340" width="94" height="55"/><text class="" x="573.0" y="364.5" text-anchor="middle">Log</text><text class="s " x="573.0" y="382.5" text-anchor="middle">trace IDs</text>
+<rect class="" x="160" y="430" width="160" height="52"/><text class="" x="240.0" y="453.0" text-anchor="middle">Host context</text><text class="s " x="240.0" y="471.0" text-anchor="middle">outer-span-context</text>
+<rect class="hot" x="160" y="530" width="240" height="50"/><text class="hot" x="280.0" y="552.0" text-anchor="middle">wasi:otel</text><text class="s hot" x="280.0" y="570.0" text-anchor="middle">tracing.outer-span-context()</text>
+<text class="s d" x="420" y="549" text-anchor="start">Host’s own telemetry:</text>
+<text class="s d" x="420" y="568" text-anchor="start">HTTP, key-value, memory, fuel</text>
+<rect class="" x="690" y="60" width="166" height="60"/><text class="" x="773.0" y="87.0" text-anchor="middle">OTel Collector</text><text class="s " x="773.0" y="105.0" text-anchor="middle">batched OTLP</text>
+<rect class="" x="716" y="150" width="140" height="40"/><text class="" x="786.0" y="175.0" text-anchor="middle">Trace store</text>
+<rect class="" x="716" y="204" width="140" height="40"/><text class="" x="786.0" y="229.0" text-anchor="middle">Log store</text>
+<rect class="" x="716" y="258" width="140" height="40"/><text class="" x="786.0" y="283.0" text-anchor="middle">Metrics store</text>
+<rect class="" x="716" y="350" width="140" height="40"/><text class="" x="786.0" y="375.0" text-anchor="middle">Dashboards</text>
+<path d="M92 90H138" marker-end="url(#ah)"/>
+<path d="M225 120V173" marker-end="url(#ah)"/>
+<text class="s d" x="233" y="152" text-anchor="start">invokes component</text>
+<path d="M430 215V122" marker-end="url(#ah)"/>
+<text class="s d" x="440" y="152" text-anchor="start">replaces the exporter</text>
+<path d="M430 340V269" marker-end="url(#ah)"/>
+<text class="s d" x="420" y="308" text-anchor="end">on start / end</text>
+<path d="M573 340V241H512" marker-end="url(#ah)"/>
+<text class="s d" x="565" y="308" text-anchor="end">on emit</text>
+<path d="M280 367H348" marker-end="url(#ah)"/>
+<text class="s d" x="315" y="358" text-anchor="middle">creates</text>
+<path d="M320 456H430V397" marker-end="url(#ah)"/>
+<text class="s d" x="374" y="448" text-anchor="middle">parent</text>
+<path d="M240 530V484" marker-end="url(#ah)"/>
+<text class="s d" x="250" y="519" text-anchor="start">host’s current span</text>
+<path d="M650 90H688" marker-end="url(#ah)"/>
+<path d="M702 120V170H714" marker-end="url(#ah)"/>
+<path d="M702 170V224H714" marker-end="url(#ah)"/>
+<path d="M702 224V278H714" marker-end="url(#ah)"/>
+<path d="M856 170H868V370M856 224H868M856 278H868"/>
+<path d="M868 370H858" marker-end="url(#ah)"/></svg></div><figcaption>Orange marks the bridge: the three places where <code>wasi:otel</code> joins your code to the host. On a phone, swipe sideways to see it all.</figcaption></figure>
+<ol><li>A request arrives. The host opens its own span and invokes your component.</li>
+<li>The component asks the host for its current span and uses it as the parent.</li>
+<li>The tracer creates your span under that parent. Logs carry the same trace IDs.</li>
+<li>When a span starts or ends, or a log is written, the processor passes it to the host.</li>
+<li>The host batches everything, adds its own telemetry and sends it to the collector.</li></ol>
+</section>
+
+<section id="code"><h2>The code</h2>
+<h3>Plug the bridge in where an exporter would normally go</h3>
+<pre><code>SdkTracerProvider::builder()
+    <mark>.with_span_processor(WasiSpanProcessor)</mark>  <s>// instead of an OTLP exporter</s>
+
+SdkLoggerProvider::builder()
+    <mark>.with_log_processor(WasiLogProcessor::default())</mark></code></pre>
+<h3>Hand the finished spans and logs to the host</h3>
+<pre><code>impl SpanProcessor for WasiSpanProcessor {
+    fn on_start(&amp;self, span: &amp;mut Span, _cx: &amp;Context) {
+        <mark>wt::on_start</mark>(&amp;wasi_ctx(span.span_context()));
+    }
+    fn on_end(&amp;self, s: SpanData) {
+        <mark>wt::on_end</mark>(&amp;wt::SpanData {
+            name, start_time, end_time, attributes, status, <s>/* … */</s>
+        });
+    }
+}
+
+impl LogProcessor for WasiLogProcessor {
+    fn emit(&amp;self, r: &amp;mut SdkLogRecord, scope: &amp;InstrumentationScope) {
+        <mark>wlogs::on_emit</mark>(&amp;wlogs::LogRecord {
+            body, severity_number, trace_id, span_id, <s>/* … */</s>
+        });
+    }
+}</code></pre>
+<p>The snippets are shortened. The rest of your code uses OpenTelemetry the normal way.</p>
+</section>
+
+<section id="lessons"><h2>Lessons we learnt</h2>
+<ul><li><b>Containers have a cost.</b> Heavy images, constant patching and a shared kernel.</li>
+<li><b>Wasm is the next abstraction.</b> Portable, secure by default and fast to start.</li>
+<li><b>Components are the unit.</b> Small, sandboxed and linked through imports and exports.</li>
+<li><b>wasmCloud runs them at scale.</b> Deployments are declarative and distributed.</li>
+<li><b>Observability has to be built in.</b> With no process to attach to, collect it between, inside and outside the sandbox.</li>
+<li><b><code>wasi:otel</code> connects the trace.</b> Spans and logs flow from component to collector, with the host’s context as the parent.</li></ul>
+<h3>Rough edges when I built this</h3>
+<ul><li><code>wasi:otel</code> was a release candidate (0.2.0-rc.2), so expect changes.</li><li>Attribute values reached the host as strings, even numbers.</li><li>Fuel was metered only for the entry component, so CPU use wasn’t split by customer.</li></ul>
+</section>
+</article></div>
+
+<div class="more"><h2>More talks</h2>
+<a href="beyond-containers.html"><span>Beyond Containers: How wasmCloud is Redefining the Cloud-Native Stack</span><span>→</span></a>
+<a href="classroom-to-codebase.html"><span>From Classroom to Codebase: Learnings from my journey in tech so far</span><span>→</span></a>
+</div>
+
+<footer id="contact"><div class="say"><strong>Let’s build something.</strong><a href="mailto:rabelmervin@gmail.com">rabelmervin@gmail.com</a></div>
+<div><h3>Socials</h3><ul>
+<li><a href="https://www.youtube.com/@rabelmervin" target="_blank" rel="noopener">YouTube ↗</a></li>
+<li><a href="https://x.com/Rabeltwts" target="_blank" rel="noopener">Twitter ↗</a></li>
+<li><a href="https://www.linkedin.com/in/rabelmervin/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+</ul></div>
+<div><h3>Other</h3><ul>
+<li><a href="https://github.com/rabelmervin" target="_blank" rel="noopener">GitHub ↗</a></li>
+<li><a href="https://bsky.app/profile/rabelmervin.bsky.social" target="_blank" rel="noopener">Bluesky ↗</a></li>
+<li><a href="https://sessionize.com/rabelmervin/" target="_blank" rel="noopener">Sessionize ↗</a></li>
+<!-- EDIT: Credly: <li><a href="https://www.credly.com/users/YOUR-NAME/badges" target="_blank" rel="noopener">Credly ↗</a></li> -->
+</ul></div></footer>
+</body></html>
