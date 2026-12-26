@@ -13,4 +13,4 @@ User-agent: Perplexity-User
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://rabelmervin.github.io/sitemap.xml
+Sitemap: https://rabelmervin.dev/sitemap.xml

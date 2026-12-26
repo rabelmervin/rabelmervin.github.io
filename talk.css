@@ -183,3 +183,11 @@ article section{margin-bottom:48px}h2{font-size:22px}.big{font-size:19px}
 .faq h2{font-size:26px;margin:0 0 8px}.faq h2::before{content:"";display:inline-block;width:14px;height:14px;margin-right:14px;background:var(--hot)}
 .faq h3{margin:0;padding-top:22px;font-size:17px}.faq p{margin:8px 0 0;padding-bottom:22px;border-bottom:1px dashed #666;color:#cfcfcf}.faq p a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--hot);text-underline-offset:4px}
 .faq p:last-child{border:0;padding-bottom:0}
+/* component to collector */
+.c2c{display:flex;flex-direction:column;align-items:center;text-align:center}
+.c2c .ot{padding:14px 34px;background:#111;border:1px solid #777;font-weight:600}
+.c2c>i{position:relative;width:2px;height:52px;background:#bdbdbd}.c2c>i::before{content:"";position:absolute;left:-5px;top:0;border:6px solid transparent;border-top:0;border-bottom:10px solid #bdbdbd}
+.c2c .wh{width:100%;max-width:520px;padding:16px 20px 36px;background:#1b1b1b;border:1px solid #777}
+.c2c .wh span{display:block;margin-bottom:22px;text-align:right}
+.c2c .wh b{position:relative;z-index:1;display:block;width:max-content;margin:0 auto -18px;padding:6px 26px;background:var(--hot);color:#141414}
+.c2c .wh div{max-width:330px;margin:0 auto;padding:62px 16px 52px;background:#333;border:1px solid #777}

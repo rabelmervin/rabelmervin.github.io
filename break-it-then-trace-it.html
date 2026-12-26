@@ -4,7 +4,7 @@
 <!-- SEO:START -->
 <title>Break It, Then Trace It: Observability on wasmCloud</title>
 <meta name="description" content="How to trace WebAssembly backends on wasmCloud with OpenTelemetry and wasi:otel. Diagrams, Rust code and lessons from Rabel Mervin’s SREday Chennai talk.">
-<link rel="canonical" href="https://rabelmervin.github.io/break-it-then-trace-it.html">
+<link rel="canonical" href="https://rabelmervin.dev/break-it-then-trace-it.html">
 <meta name="author" content="Rabel Mervin">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="theme-color" content="#1f1f1f">
@@ -14,13 +14,13 @@
 <meta property="og:site_name" content="Rabel Mervin">
 <meta property="og:title" content="Break It, Then Trace It: Observability on wasmCloud">
 <meta property="og:description" content="How to trace WebAssembly backends on wasmCloud with OpenTelemetry and wasi:otel. Diagrams, Rust code and lessons from Rabel Mervin’s SREday Chennai talk.">
-<meta property="og:url" content="https://rabelmervin.github.io/break-it-then-trace-it.html">
-<meta property="og:image" content="https://rabelmervin.github.io/share.jpg">
+<meta property="og:url" content="https://rabelmervin.dev/break-it-then-trace-it.html">
+<meta property="og:image" content="https://rabelmervin.dev/share.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Rabel Mervin, software engineer working on cloud native and WebAssembly">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@Rabeltwts"><meta name="twitter:creator" content="@Rabeltwts">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://rabelmervin.github.io/break-it-then-trace-it.html#article","headline":"Break It, Then Trace It: Observability on wasmCloud","alternativeHeadline":"Break It, Then Trace It","description":"How to trace WebAssembly backends on wasmCloud with OpenTelemetry and wasi:otel. Diagrams, Rust code and lessons from Rabel Mervin’s SREday Chennai talk.","url":"https://rabelmervin.github.io/break-it-then-trace-it.html","mainEntityOfPage":"https://rabelmervin.github.io/break-it-then-trace-it.html","image":["https://rabelmervin.github.io/sreday-1.jpg"],"author":{"@type":"Person","@id":"https://rabelmervin.github.io/#person","name":"Rabel Mervin","url":"https://rabelmervin.github.io/"},"publisher":{"@type":"Person","@id":"https://rabelmervin.github.io/#person","name":"Rabel Mervin","url":"https://rabelmervin.github.io/"},"inLanguage":"en","isPartOf":{"@id":"https://rabelmervin.github.io/#website"}},{"@type":"WebSite","@id":"https://rabelmervin.github.io/#website","url":"https://rabelmervin.github.io/","name":"Rabel Mervin","inLanguage":"en","publisher":{"@id":"https://rabelmervin.github.io/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rabelmervin.github.io/"},{"@type":"ListItem","position":2,"name":"Break It, Then Trace It","item":"https://rabelmervin.github.io/break-it-then-trace-it.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://rabelmervin.dev/break-it-then-trace-it.html#article","headline":"Break It, Then Trace It: Observability on wasmCloud","alternativeHeadline":"Break It, Then Trace It","description":"How to trace WebAssembly backends on wasmCloud with OpenTelemetry and wasi:otel. Diagrams, Rust code and lessons from Rabel Mervin’s SREday Chennai talk.","url":"https://rabelmervin.dev/break-it-then-trace-it.html","mainEntityOfPage":"https://rabelmervin.dev/break-it-then-trace-it.html","image":["https://rabelmervin.dev/sreday-1.jpg"],"author":{"@type":"Person","@id":"https://rabelmervin.dev/#person","name":"Rabel Mervin","url":"https://rabelmervin.dev/"},"publisher":{"@type":"Person","@id":"https://rabelmervin.dev/#person","name":"Rabel Mervin","url":"https://rabelmervin.dev/"},"inLanguage":"en","isPartOf":{"@id":"https://rabelmervin.dev/#website"}},{"@type":"WebSite","@id":"https://rabelmervin.dev/#website","url":"https://rabelmervin.dev/","name":"Rabel Mervin","inLanguage":"en","publisher":{"@id":"https://rabelmervin.dev/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rabelmervin.dev/"},{"@type":"ListItem","position":2,"name":"Break It, Then Trace It","item":"https://rabelmervin.dev/break-it-then-trace-it.html"}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- SEO:END -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
@@ -154,6 +154,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(
 
 <section id="bridge"><h2>wasi:otel, and why you need a bridge</h2>
 <p><code>wasi:otel</code> is a WASI proposal that gives components a standard OpenTelemetry interface for traces, metrics and logs. The component passes telemetry to the host, and the host exports it. Spans made inside link to the host’s spans, so the trace stays in one piece.</p>
+<figure class="c2c" role="img" aria-label="A Wasm component sits inside the wasmCloud host. It hands telemetry to wasi:otel, and the host sends it on to OpenTelemetry."><div class="ot">OpenTelemetry</div><i></i><div class="wh"><span>wasmCloud host</span><b>wasi:otel</b><div>Wasm component</div></div></figure>
 <p>Why not use the usual OpenTelemetry setup? Because only half of it works in a sandbox:</p>
 <table><thead><tr><th>Half</th><th>Its job</th><th>Works inside a component?</th></tr></thead><tbody>
 <tr><td>API + SDK</td><td>Creates spans and logs, with IDs, timing, attributes, sampling and context</td><td><b>Yes.</b> It is pure Rust and compiles to <code>wasm32-wasip2</code></td></tr>
