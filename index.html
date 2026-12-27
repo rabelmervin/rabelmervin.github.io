@@ -53,6 +53,7 @@ nav{display:flex;flex-wrap:wrap;gap:0 24px}nav a{padding:10px 0}nav a:hover,.lin
 h1{margin:36px 0 32px;font-size:clamp(34px,4.6vw,58px);line-height:1.19;font-weight:700}
 .pi{color:var(--hot)}.dim{color:#8b8d89}
 .sq{display:inline-flex;align-items:center;gap:10px}.sq::before{width:9px;height:9px}
+.more{line-height:1.9;margin:28px 0 0;color:#a5a5a5}.more a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--hot);text-underline-offset:5px}.more a:hover{color:var(--hot)}
 .btn{border:1px solid #777;padding:12px 24px}.btn:hover{border-color:var(--hot)}
 .photo{display:grid;place-items:center;min-height:300px;background:#333;border:1px dashed #777}
 .photo{position:relative}.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 50%}
@@ -155,7 +156,8 @@ section{padding-top:56px}
 <li><a class="pr" href="https://github.com/wasmCloud/wasmCloud/pull/4361" target="_blank" rel="noopener"><b><span>PR #4361 ↗</span><em>Merged</em></b>Refactored GitHub Actions for contributors, cutting CI failures by 40%</a></li>
 <li><a class="pr" href="https://github.com/wasmCloud/wasmCloud/pull/5597" target="_blank" rel="noopener"><b><span>PR #5597 ↗</span><em>Merged</em></b>Warns when a plugin’s interface is already claimed by another plugin</a></li>
 </ul><div class="tech">Rust · GitHub Actions</div></article>
-</div></section>
+</div>
+<p class="more">These are just a few highlights. <a href="https://github.com/rabelmervin" target="_blank" rel="noopener">See more on GitHub ↗</a></p></section>
 
 <style>
 .rows{list-style:none;margin:0;padding:0}
@@ -166,16 +168,16 @@ section{padding-top:56px}
 .sub{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:56px;align-items:center;margin-top:44px;padding:52px 48px;border:1px dashed #777;background:var(--bg)}
 .sub h3{margin:0 0 12px;font-size:clamp(26px,3vw,36px);line-height:1.2;font-weight:600}.sub>div>p{margin:0;color:#c4c4c4;max-width:46ch}
 .crop{height:96px;overflow:hidden}
-/* the filter turns Substack's white and teal into the site's dark and orange */
-.crop iframe{display:block;width:100%;height:360px;margin-top:-226px;border:0;background:#fafafa;color-scheme:light;filter:invert(.892) saturate(2.4)}
+/* the filter turns Substack's white and orange into the site's dark and orange */
+.crop iframe{display:block;width:100%;height:360px;margin-top:-212px;border:0;background:#fafafa;color-scheme:light;filter:invert(.892) hue-rotate(172deg) saturate(1.2)}
 .crop form>div{display:flex;padding-top:1px}.crop input{flex:1;height:42px;padding:0 14px;border:1px solid var(--hot);border-right:0;border-radius:8px 0 0 8px;background:#2f2f2f;color:var(--ink);font:16px Inter,system-ui,sans-serif}
 .crop input::placeholder{color:#a5a5a5;opacity:1}.crop input:focus{outline:2px solid var(--hot);outline-offset:1px}
 .crop button{height:42px;padding:0 20px;border:0;border-radius:0 8px 8px 0;background:var(--hot);color:#141414;font:600 15px Inter,system-ui,sans-serif;cursor:pointer}.crop button:hover{background:#ff7a50}
 .crop p{margin:14px 0 0;color:#a5a5a5;font:12.5px/1.35 Inter,system-ui,sans-serif;text-align:center}.crop p a{text-decoration:underline}
 @media(max-width:900px){.sub{grid-template-columns:minmax(0,1fr);gap:28px;padding:36px 24px;text-align:center}.sub>div>p{margin:0 auto}.crop{width:min(100%,400px);margin:0 auto}}
 @media(max-width:600px){.sub{padding:30px 14px 22px}}
-@media(max-width:416px){.crop{height:112px}.crop iframe{margin-top:-218px}}
-@media(max-width:350px){.crop{height:108px}.crop iframe{margin-top:-229px}}
+@media(max-width:416px){.crop{height:112px}.crop iframe{margin-top:-204px}}
+@media(max-width:347px){.crop{height:108px}.crop iframe{margin-top:-215px}}
 </style>
 <section id="talks"><h2>Talks</h2><ul class="rows">
 <li><b>Break It, Then Trace It: Observability for WebAssembly Backends on wasmCloud</b><span>SreDay Chennai 2K26 · <a class="learn" href="break-it-then-trace-it.html" aria-label="Learn more about Observability for WebAssembly Backends on wasmCloud">Learn ↗</a></span></li>
@@ -190,19 +192,20 @@ section{padding-top:56px}
 <li data-date="2026-07-01"><b><a href="https://rabelmervin.substack.com/p/escaping-entropy-the-mechanics-of" target="_blank" rel="noopener">Escaping Entropy : The Mechanics of Software Career.</a></b><span>Substack · 1 Jul 2026 · <a class="learn" href="https://rabelmervin.substack.com/p/escaping-entropy-the-mechanics-of" target="_blank" rel="noopener" aria-label="Read Escaping Entropy : The Mechanics of Software Career.">Read ↗</a></span></li>
 <!-- ARTICLES:END -->
 </ul>
+<p class="more">These are my three latest posts. <a href="https://rabelmervin.substack.com/archive" target="_blank" rel="noopener">Read more on my personal Substack ↗</a></p>
 <div class="sub" id="newsletter">
-<div><h3>Join the newsletter</h3><p>No-nonsense field notes for folks building what others build on. Straight to your inbox from Tier-3, my Substack.</p></div>
-<div class="crop"><form action="https://tierthree.substack.com/subscribe" method="get" target="_blank">
+<div><h3>Join the newsletter</h3><p>No-nonsense field notes for folks building what others build on. Straight to your inbox from my personal Substack.</p></div>
+<div class="crop"><form action="https://rabelmervin.substack.com/subscribe" method="get" target="_blank">
 <div><input id="email" type="email" name="email" required autocomplete="email" placeholder="Type your email..." aria-label="Your email"><button>Subscribe</button></div>
-<p>By subscribing you agree to <a href="https://tierthree.substack.com/tos" target="_blank" rel="noopener">Substack’s Terms of Use</a>, <a href="https://tierthree.substack.com/privacy" target="_blank" rel="noopener">our Privacy Policy</a> and <a href="https://substack.com/ccpa#personal-data-collected" target="_blank" rel="noopener">our Information collection notice</a></p></form></div>
+<p>By subscribing you agree to <a href="https://rabelmervin.substack.com/tos" target="_blank" rel="noopener">Substack’s Terms of Use</a>, <a href="https://rabelmervin.substack.com/privacy" target="_blank" rel="noopener">our Privacy Policy</a> and <a href="https://substack.com/ccpa#personal-data-collected" target="_blank" rel="noopener">our Information collection notice</a></p></form></div>
 <script>
 {const box=document.querySelector('.crop');
 if(/(^|\.)(claudeusercontent\.com|claude\.ai)$/.test(location.hostname)){
   // Claude's preview blocks forms from other sites: keep the form above, which opens Substack with the email filled in
-  box.firstElementChild.addEventListener('submit',e=>{e.preventDefault();const a=document.createElement('a');a.target='_blank';a.rel='noopener';a.href='https://tierthree.substack.com/subscribe?email='+encodeURIComponent(e.target.email.value);document.body.append(a);a.click();a.remove()});
+  box.firstElementChild.addEventListener('submit',e=>{e.preventDefault();const a=document.createElement('a');a.target='_blank';a.rel='noopener';a.href='https://rabelmervin.substack.com/subscribe?email='+encodeURIComponent(e.target.email.value);document.body.append(a);a.click();a.remove()});
 }else{
   // everywhere else: Substack's own form, cropped to the email field and terms
-  box.innerHTML='<iframe src="https://tierthree.substack.com/embed" title="Subscribe to Tier-3, Rabel Mervin’s Substack newsletter" scrolling="no"></iframe>';
+  box.innerHTML='<iframe src="https://rabelmervin.substack.com/embed" title="Subscribe to Rabel Mervin’s Substack newsletter" scrolling="no"></iframe>';
 }}
 </script></div></section>
 
