@@ -2,8 +2,8 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- SEO:START -->
-<title>Beyond Containers: wasmCloud and the Cloud-Native Stack</title>
-<meta name="description" content="From bare metal to WebAssembly: what containers cost, what wasmCloud is, and how Wasm components compare. Notes and slides from Rabel Mervin’s talk.">
+<title>Wasm vs Containers: Beyond Containers | Rabel Mervin</title>
+<meta name="description" content="Wasm vs containers explained: size, startup time, security and when to use each one, plus what wasmCloud is and how it works with Kubernetes.">
 <link rel="canonical" href="https://rabelmervin.dev/beyond-containers.html">
 <meta name="author" content="Rabel Mervin">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -12,15 +12,15 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Rabel Mervin">
-<meta property="og:title" content="Beyond Containers: wasmCloud and the Cloud-Native Stack">
-<meta property="og:description" content="From bare metal to WebAssembly: what containers cost, what wasmCloud is, and how Wasm components compare. Notes and slides from Rabel Mervin’s talk.">
+<meta property="og:title" content="Wasm vs Containers: Beyond Containers | Rabel Mervin">
+<meta property="og:description" content="Wasm vs containers explained: size, startup time, security and when to use each one, plus what wasmCloud is and how it works with Kubernetes.">
 <meta property="og:url" content="https://rabelmervin.dev/beyond-containers.html">
 <meta property="og:image" content="https://rabelmervin.dev/share.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Rabel Mervin, software engineer working on cloud native and WebAssembly">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@Rabeltwts"><meta name="twitter:creator" content="@Rabeltwts">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://rabelmervin.dev/beyond-containers.html#article","headline":"Beyond Containers: wasmCloud and the Cloud-Native Stack","alternativeHeadline":"Beyond Containers","description":"From bare metal to WebAssembly: what containers cost, what wasmCloud is, and how Wasm components compare. Notes and slides from Rabel Mervin’s talk.","url":"https://rabelmervin.dev/beyond-containers.html","mainEntityOfPage":"https://rabelmervin.dev/beyond-containers.html","image":["https://rabelmervin.dev/beyond-1.jpg"],"author":{"@type":"Person","@id":"https://rabelmervin.dev/#person","name":"Rabel Mervin","url":"https://rabelmervin.dev/"},"publisher":{"@type":"Person","@id":"https://rabelmervin.dev/#person","name":"Rabel Mervin","url":"https://rabelmervin.dev/"},"inLanguage":"en","isPartOf":{"@id":"https://rabelmervin.dev/#website"}},{"@type":"WebSite","@id":"https://rabelmervin.dev/#website","url":"https://rabelmervin.dev/","name":"Rabel Mervin","inLanguage":"en","publisher":{"@id":"https://rabelmervin.dev/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rabelmervin.dev/"},{"@type":"ListItem","position":2,"name":"Beyond Containers","item":"https://rabelmervin.dev/beyond-containers.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://rabelmervin.dev/beyond-containers.html#article","headline":"Wasm vs Containers: Beyond Containers","alternativeHeadline":"Beyond Containers","description":"Wasm vs containers explained: size, startup time, security and when to use each one, plus what wasmCloud is and how it works with Kubernetes.","url":"https://rabelmervin.dev/beyond-containers.html","mainEntityOfPage":"https://rabelmervin.dev/beyond-containers.html","image":["https://rabelmervin.dev/beyond-1.jpg"],"author":{"@type":"Person","@id":"https://rabelmervin.dev/#person","name":"Rabel Mervin","url":"https://rabelmervin.dev/"},"publisher":{"@type":"Person","@id":"https://rabelmervin.dev/#person","name":"Rabel Mervin","url":"https://rabelmervin.dev/"},"inLanguage":"en","isPartOf":{"@id":"https://rabelmervin.dev/#website"}},{"@type":"WebSite","@id":"https://rabelmervin.dev/#website","url":"https://rabelmervin.dev/","name":"Rabel Mervin","inLanguage":"en","publisher":{"@id":"https://rabelmervin.dev/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rabelmervin.dev/"},{"@type":"ListItem","position":2,"name":"Beyond Containers","item":"https://rabelmervin.dev/beyond-containers.html"}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- SEO:END -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
@@ -40,6 +40,7 @@
 </div>
 
 <div class="body"><nav class="toc" aria-label="Contents"><strong>Contents</strong>
+<a href="#short">Wasm vs containers: the short answer</a>
 <a href="#evolution">The Evolution of Compute</a>
 <a href="#tax">The Container Tax</a>
 <a href="#wasm">What is WebAssembly?</a>
@@ -47,7 +48,9 @@
 <a href="#workflow">Workflow</a>
 <a href="#decoupling">Decoupling Capabilities</a>
 <a href="#talk">How Components Talk</a>
-<a href="#versus">Containers vs Wasm</a>
+<a href="#versus">Wasm vs containers, side by side</a>
+<a href="#when">When to use Wasm, and when to use containers</a>
+<a href="#kubernetes">Does wasmCloud replace Kubernetes?</a>
 <a href="#demo">Let’s get our hands dirty</a>
 <a href="#build">Don’t Just Watch. Build With Us.</a>
 </nav>
@@ -78,6 +81,12 @@ const step=now=>{const dt=Math.min(now-last,60);last=now;
   requestAnimationFrame(step)};
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(step)}
 </script>
+<section id="short"><h2>Wasm vs containers: the short answer</h2>
+<p style="margin:-8px 0 16px;color:#a5a5a5;font-size:14px">Added after the talk</p><p class="big">Use Wasm for small pieces of logic that must start fast and stay isolated. Use containers for apps that need a full operating system.</p>
+<p>It isn’t one or the other. A Wasm component carries only your code, so it is smaller and starts in milliseconds. A container carries its own operating system files, so it is heavier but can run almost anything. Many teams will use both, side by side.</p>
+<p>Jump to <a href="#versus">the comparison</a>, <a href="#when">when to use each</a>, or <a href="#kubernetes">how wasmCloud fits with Kubernetes</a>.</p>
+</section>
+
 <section id="evolution"><h2>The Evolution of Compute</h2>
 <div class="cards two"><div><h3>Bare Metal</h3><p>Monolithic deployments. Direct hardware access. High management overhead.</p></div>
 <div><h3>Virtual Machines</h3><p>Hypervisor abstraction. Bundled Guest OS. Resource isolation.</p></div>
@@ -117,12 +126,24 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(
 <figure class="places wit"><div class="host"><div><span>component A</span><em><small>wit interface</small><u></u><u class="back"></u></em><span>component B</span></div></div></figure>
 </section>
 
-<section id="versus"><h2>Containers vs Wasm</h2>
+<section id="versus"><h2>Wasm vs containers, side by side</h2>
 <table class="vs"><thead><tr><th>Containers</th><th>Wasm component</th></tr></thead><tbody>
 <tr><td>Artifact Size of 50MB - 1GB</td><td>Artifact Size of 50KB - 10MB</td></tr>
-<tr><td>Startup Time - minutes</td><td>Startup Time - seconds</td></tr>
+<tr><td>Startup Time - often seconds</td><td>Startup Time - milliseconds</td></tr>
 <tr><td>Allow-by-default security model</td><td>Deny-by-default security model</td></tr>
 <tr><td>Portability - OS/Arch dependent</td><td>Universal (write once, run anywhere)</td></tr></tbody></table>
+</section>
+
+<section id="when"><h2>When to use Wasm, and when to use containers</h2>
+<p style="margin:-8px 0 16px;color:#a5a5a5;font-size:14px">Added after the talk</p><div class="cards two"><div><h3>Choose Wasm when</h3><ul><li>It starts often, or should scale down to zero</li><li>You run other people’s code and need strict limits</li><li>It runs at the edge, on small machines</li><li>You want one build for both ARM and x86</li></ul></div>
+<div><h3>Choose containers when</h3><ul><li>It needs kernel features that WASI doesn’t offer</li><li>It keeps a lot of data in memory, because a component is limited to 4 GB today</li><li>It is a long-running, stateful service, like a database</li><li>It already works, and a rewrite would cost more than it saves</li></ul></div></div>
+<p>The <a href="https://wasmcloud.com/docs/faq/" target="_blank" rel="noopener">wasmCloud FAQ</a> covers these limits in more detail.</p>
+</section>
+
+<section id="kubernetes"><h2>Does wasmCloud replace Kubernetes?</h2>
+<p style="margin:-8px 0 16px;color:#a5a5a5;font-size:14px">Added after the talk</p><p class="big">No. wasmCloud works with Kubernetes.</p>
+<p>A <a href="https://wasmcloud.com/docs/kubernetes-operator" target="_blank" rel="noopener">Kubernetes operator</a> runs wasmCloud inside your cluster, so Wasm components can run next to the containers you already have. You still use <code>kubectl</code> and YAML.</p>
+<p>You don’t need Kubernetes, though. At the edge, or on a single machine, you can run a host directly with <code>wash host</code>.</p>
 </section>
 
 <section id="demo"><h2>Let’s get our hands dirty</h2>
@@ -136,6 +157,8 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(
 <section id="build"><h2>Don’t Just Watch. Build With Us.</h2>
 <p><a href="https://wasmcloud.com/" target="_blank" rel="noopener">wasmCloud</a> is a CNCF incubating project and one of the fastest-moving runtimes in the WASM ecosystem. If you’re not already watching the repo, now is a good time to start.</p>
 <p>If you would like to contribute, share feedback, or help shape the framework, we would be glad to have you involved. You can start <a href="https://github.com/wasmcloud/wasmcloud" target="_blank" rel="noopener">right now with leaving a ★</a> and join the community!</p>
+<h3>Read more</h3>
+<ul><li><a href="https://wasmcloud.com/docs/" target="_blank" rel="noopener">wasmCloud documentation</a></li><li><a href="https://component-model.bytecodealliance.org/" target="_blank" rel="noopener">The WebAssembly Component Model</a></li><li><a href="https://wasi.dev/" target="_blank" rel="noopener">WASI, the WebAssembly System Interface</a></li><li>Next talk: <a href="break-it-then-trace-it.html">Wasm observability, and how to trace a component</a></li></ul>
 </section>
 </article></div>
 

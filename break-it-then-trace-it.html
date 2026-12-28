@@ -2,8 +2,8 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- SEO:START -->
-<title>Break It, Then Trace It: Observability on wasmCloud</title>
-<meta name="description" content="How to trace WebAssembly backends on wasmCloud with OpenTelemetry and wasi:otel. Diagrams, Rust code and lessons from Rabel Mervin’s SREday Chennai talk.">
+<title>Wasm Observability: Break It, Then Trace It | Rabel Mervin</title>
+<meta name="description" content="Wasm observability explained: how to trace WebAssembly components on wasmCloud with OpenTelemetry and wasi:otel. Diagrams, Rust code and clear steps.">
 <link rel="canonical" href="https://rabelmervin.dev/break-it-then-trace-it.html">
 <meta name="author" content="Rabel Mervin">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -12,15 +12,15 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Rabel Mervin">
-<meta property="og:title" content="Break It, Then Trace It: Observability on wasmCloud">
-<meta property="og:description" content="How to trace WebAssembly backends on wasmCloud with OpenTelemetry and wasi:otel. Diagrams, Rust code and lessons from Rabel Mervin’s SREday Chennai talk.">
+<meta property="og:title" content="Wasm Observability: Break It, Then Trace It | Rabel Mervin">
+<meta property="og:description" content="Wasm observability explained: how to trace WebAssembly components on wasmCloud with OpenTelemetry and wasi:otel. Diagrams, Rust code and clear steps.">
 <meta property="og:url" content="https://rabelmervin.dev/break-it-then-trace-it.html">
 <meta property="og:image" content="https://rabelmervin.dev/share.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Rabel Mervin, software engineer working on cloud native and WebAssembly">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@Rabeltwts"><meta name="twitter:creator" content="@Rabeltwts">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://rabelmervin.dev/break-it-then-trace-it.html#article","headline":"Break It, Then Trace It: Observability on wasmCloud","alternativeHeadline":"Break It, Then Trace It","description":"How to trace WebAssembly backends on wasmCloud with OpenTelemetry and wasi:otel. Diagrams, Rust code and lessons from Rabel Mervin’s SREday Chennai talk.","url":"https://rabelmervin.dev/break-it-then-trace-it.html","mainEntityOfPage":"https://rabelmervin.dev/break-it-then-trace-it.html","image":["https://rabelmervin.dev/sreday-1.jpg"],"author":{"@type":"Person","@id":"https://rabelmervin.dev/#person","name":"Rabel Mervin","url":"https://rabelmervin.dev/"},"publisher":{"@type":"Person","@id":"https://rabelmervin.dev/#person","name":"Rabel Mervin","url":"https://rabelmervin.dev/"},"inLanguage":"en","isPartOf":{"@id":"https://rabelmervin.dev/#website"}},{"@type":"WebSite","@id":"https://rabelmervin.dev/#website","url":"https://rabelmervin.dev/","name":"Rabel Mervin","inLanguage":"en","publisher":{"@id":"https://rabelmervin.dev/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rabelmervin.dev/"},{"@type":"ListItem","position":2,"name":"Break It, Then Trace It","item":"https://rabelmervin.dev/break-it-then-trace-it.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://rabelmervin.dev/break-it-then-trace-it.html#article","headline":"Wasm Observability: Break It, Then Trace It","alternativeHeadline":"Break It, Then Trace It","description":"Wasm observability explained: how to trace WebAssembly components on wasmCloud with OpenTelemetry and wasi:otel. Diagrams, Rust code and clear steps.","url":"https://rabelmervin.dev/break-it-then-trace-it.html","mainEntityOfPage":"https://rabelmervin.dev/break-it-then-trace-it.html","image":["https://rabelmervin.dev/sreday-1.jpg"],"author":{"@type":"Person","@id":"https://rabelmervin.dev/#person","name":"Rabel Mervin","url":"https://rabelmervin.dev/"},"publisher":{"@type":"Person","@id":"https://rabelmervin.dev/#person","name":"Rabel Mervin","url":"https://rabelmervin.dev/"},"inLanguage":"en","isPartOf":{"@id":"https://rabelmervin.dev/#website"}},{"@type":"WebSite","@id":"https://rabelmervin.dev/#website","url":"https://rabelmervin.dev/","name":"Rabel Mervin","inLanguage":"en","publisher":{"@id":"https://rabelmervin.dev/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rabelmervin.dev/"},{"@type":"ListItem","position":2,"name":"Break It, Then Trace It","item":"https://rabelmervin.dev/break-it-then-trace-it.html"}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- SEO:END -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
@@ -40,6 +40,7 @@
 </div>
 
 <div class="body"><nav class="toc" aria-label="Contents"><strong>Contents</strong>
+<a href="#what">What is Wasm observability?</a>
 <a href="#so-far">Cloud native so far</a>
 <a href="#cost">What containers cost you</a>
 <a href="#wasm">What is Wasm?</a>
@@ -47,11 +48,12 @@
 <a href="#heading">Where cloud native is heading</a>
 <a href="#wasmcloud">wasmCloud, the Kubernetes of WebAssembly</a>
 <a href="#build">Container vs component build</a>
-<a href="#game">Why observability is a different game</a>
+<a href="#game">Why Wasm observability is a different game</a>
 <a href="#places">Three places to collect telemetry</a>
 <a href="#bridge">wasi:otel, and why you need a bridge</a>
 <a href="#pattern">The tracing pattern</a>
 <a href="#code">The code</a>
+<a href="#how-to">How to trace a Wasm component, step by step</a>
 <a href="#lessons">Lessons we learnt</a>
 </nav>
 <article>
@@ -85,6 +87,15 @@ const step=now=>{const dt=Math.min(now-last,60);last=now;
   requestAnimationFrame(step)};
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(step)}
 </script>
+<section id="what"><h2>What is Wasm observability?</h2>
+<p style="margin:-8px 0 16px;color:#a5a5a5;font-size:14px">Added after the talk</p><p class="big">Wasm observability means seeing what a WebAssembly component does while it runs, using traces, metrics and logs.</p>
+<p>WebAssembly observability works differently from watching a container. A component runs in a closed sandbox, with no process to attach to. So the telemetry comes from two places: the host that runs the component, and code compiled into the component itself.</p>
+<ul><li><b><a href="https://opentelemetry.io/docs/concepts/signals/traces/" target="_blank" rel="noopener">Traces</a></b> follow one request, from the host into your component and back.</li>
+<li><b>Metrics</b> show totals over time, such as requests, memory and fuel.</li>
+<li><b>Logs</b> explain what happened, and carry the trace ID so you can match them to a request.</li></ul>
+<p>In a hurry? Go straight to <a href="#how-to">tracing a component step by step</a>.</p>
+</section>
+
 <section id="so-far"><h2>Cloud native so far</h2>
 <p class="big">Each step handed more of the stack to the platform.</p>
 <figure><div class="stack three"><div><b>PC</b><span class="you">Apps</span><span class="you">Libs</span><span class="you tall">OS</span><span>Computer</span></div><div><b>Cloud</b><span class="you">Apps</span><span class="you">Libs</span><span class="you">OS</span><span>Hypervisor</span><span>Computer</span></div><div><b>Container</b><span class="you">Apps</span><span class="you">Libs</span><span>Kernel (Docker)</span><span>Hypervisor</span><span>Computer</span></div></div><div class="axis"><span>Tightly coupled</span><i></i><span>Declarative</span></div><figcaption>Orange is provided by the developer. Grey is provided by the device or platform.</figcaption></figure>
@@ -137,7 +148,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(
 <div><b>Component</b><ol><li>Rust code</li><li><code>cargo build --target wasm32-wasip2 --release</code></li><li class="end">Component<small>one portable .wasm file</small></li></ol></div></figure>
 </section>
 
-<section id="game"><h2>Why observability is a different game</h2>
+<section id="game"><h2>Why Wasm observability is a different game</h2>
 <p class="big">You get paged at 3 a.m.: “checkout is slow”. There is no pod to look at. So whose code is it?</p>
 <ol><li><b>Closed sandbox.</b> There is no process to attach to, and telemetry has to be granted like any other access.</li>
 <li><b>Short lifespans.</b> Components start in milliseconds and disappear, so you follow the request, not the instance.</li>
@@ -238,6 +249,37 @@ impl LogProcessor for WasiLogProcessor {
 <p>The snippets are shortened. The rest of your code uses OpenTelemetry the normal way.</p>
 </section>
 
+<section id="how-to"><h2>How to trace a Wasm component, step by step</h2>
+<p style="margin:-8px 0 16px;color:#a5a5a5;font-size:14px">Added after the talk</p><p>These steps use wasmCloud on your own machine. They follow the project’s <a href="https://github.com/wasmCloud/wasmCloud/tree/main/examples/otel-config" target="_blank" rel="noopener">otel-config example</a>, so you can start from that if you don’t have a component yet.</p>
+<h3>1. Add the bridge to your component</h3>
+<p>Use the OpenTelemetry SDK as normal, with the two processors from <a href="#code">the code above</a> in place of an exporter.</p>
+<h3>2. Turn on wasi:otel in the host</h3>
+<p>Add this to <code>.wash/config.yaml</code>:</p>
+<pre><code>dev:
+  <mark>wasi_otel: true</mark>
+  environment:
+    OTEL_EXPORTER_OTLP_ENDPOINT: http://localhost:18889</code></pre>
+<h3>3. Start something that can show traces</h3>
+<p>The Aspire dashboard is a small OpenTelemetry viewer that runs in one container. This command turns off its login, but keeps it reachable only from your own machine.</p>
+<pre><code>docker run --rm -it \
+  -p 127.0.0.1:18888:18888 -p 127.0.0.1:18889:18889 \
+  -e DOTNET_DASHBOARD_UNSECURED_ALLOW_ANONYMOUS=true \
+  mcr.microsoft.com/dotnet/aspire-dashboard:latest</code></pre>
+<h3>4. Run the component and send a request</h3>
+<p>Run these in two terminals. Use the address that <code>wash dev</code> prints if yours is different.</p>
+<pre><code>wash dev
+curl http://localhost:8001/</code></pre>
+<h3>5. Read the trace</h3>
+<p>Open <code>http://localhost:18888</code> and pick the newest trace. Your span should sit under the host’s span. If the time is spent inside your span, the problem is in the component. If not, look at the host or the calls around it.</p>
+<h3>If something is missing</h3>
+<table><thead><tr><th>What you see</th><th>What to check</th></tr></thead><tbody>
+<tr><td>No traces at all</td><td>The endpoint address, and that the viewer is running</td></tr>
+<tr><td>Only the host’s spans</td><td>That <code>wasi_otel</code> is on, and the processors are plugged in</td></tr>
+<tr><td>Your span in its own separate trace</td><td>That its parent comes from <code>outer-span-context</code></td></tr></tbody></table>
+<h3>Official docs</h3>
+<ul><li><a href="https://github.com/WebAssembly/wasi-otel" target="_blank" rel="noopener">The wasi:otel proposal</a></li><li><a href="https://wasmcloud.com/docs/" target="_blank" rel="noopener">wasmCloud documentation</a></li><li><a href="https://opentelemetry.io/docs/collector/" target="_blank" rel="noopener">OpenTelemetry Collector</a></li></ul>
+</section>
+
 <section id="lessons"><h2>Lessons we learnt</h2>
 <ul><li><b>Containers have a cost.</b> Heavy images, constant patching and a shared kernel.</li>
 <li><b>Wasm is the next abstraction.</b> Portable, secure by default and fast to start.</li>
@@ -246,7 +288,7 @@ impl LogProcessor for WasiLogProcessor {
 <li><b>Observability has to be built in.</b> With no process to attach to, collect it between, inside and outside the sandbox.</li>
 <li><b><code>wasi:otel</code> connects the trace.</b> Spans and logs flow from component to collector, with the host’s context as the parent.</li></ul>
 <h3>Rough edges when I built this</h3>
-<ul><li><code>wasi:otel</code> was a release candidate (0.2.0-rc.2), so expect changes.</li><li>Attribute values reached the host as strings, even numbers.</li><li>Fuel was metered only for the entry component, so CPU use wasn’t split by customer.</li></ul>
+<ul><li><code>wasi:otel</code> was a release candidate (0.2.0-rc.2), so expect changes. The proposal has since renamed <code>outer-span-context</code> to <code>current-span-context</code>.</li><li>Attribute values reached the host as strings, even numbers.</li><li>Fuel was metered only for the entry component, so CPU use wasn’t split by customer.</li></ul>
 </section>
 </article></div>
 
