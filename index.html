@@ -135,16 +135,16 @@ section{padding-top:56px}
 <p>Made local provisioners usable for end users.</p>
 <a class="press" href="https://score.dev/blog/celebrating-1-year-as-cncf-sandbox/" target="_blank" rel="noopener"><b>Mentioned by name in Score’s official blog ↗</b>“Celebrating 1 year as CNCF Sandbox”, July 2025, credits my work on local and inline provisioners.</a>
 <ul>
-<li><a class="pr" href="https://github.com/score-spec/score-compose/pull/284" target="_blank" rel="noopener"><b><span>PR #284 ↗</span><em>Merged</em></b>PostgreSQL provisioner that automates admin credential creation</a></li>
-<li><a class="pr" href="https://github.com/score-spec/score-compose/pull/221" target="_blank" rel="noopener"><b><span>PR #221 ↗</span><em>Merged</em></b>Stdin and file input for loading provisioners from the CLI</a></li>
-<li><a class="pr" href="https://github.com/score-spec/score-go/pull/85" target="_blank" rel="noopener"><b><span>PR #85 ↗</span><em>Merged</em></b>Moved shared input handling into score-go to remove duplication</a></li>
+<li><a class="pr" href="https://github.com/score-spec/score-compose/pull/221" target="_blank" rel="noopener"><b><span>PR #221 ↗</span><em>Merged</em></b>Loads provisioners straight from stdin or a local file</a></li>
+<li><a class="pr" href="https://github.com/score-spec/score-compose/pull/284" target="_blank" rel="noopener"><b><span>PR #284 ↗</span><em>Merged</em></b>A ready-to-use PostgreSQL provisioner that generates the admin password, so nobody sets up credentials by hand</a></li>
+<li><a class="pr" href="https://github.com/score-spec/score-go/pull/85" target="_blank" rel="noopener"><b><span>PR #85 ↗</span><em>Merged</em></b>Moved stdin handling into score-go, Score’s shared library, to remove duplication</a></li>
 </ul><div class="tech">Go</div></article>
 
 <article class="repo"><h3><a href="https://github.com/cilium/cilium" target="_blank" rel="noopener">Cilium ↗</a></h3>
 <div class="meta">CNCF Graduated · May 2025 – Jan 2026</div>
 <p>Proposed observability and deployment safety changes of 400+ lines each, iterating with maintainers through review.</p>
 <ul>
-<li><a class="pr" href="https://github.com/cilium/cilium/pull/41397" target="_blank" rel="noopener"><b><span>PR #41397 ↗</span><em>Proposal</em></b>Prometheus metrics for remaining IPs in Multi-pool IPAM</a></li>
+<li><a class="pr" href="https://github.com/cilium/cilium/pull/41397" target="_blank" rel="noopener"><b><span>PR #41397 ↗</span><em>Proposal</em></b>Prometheus metrics that show how many IPs are left in each Multi-pool IPAM pool</a></li>
 <li><a class="pr" href="https://github.com/cilium/cilium/pull/40270" target="_blank" rel="noopener"><b><span>PR #40270 ↗</span><em>Proposal</em></b>BGP session health in the agent’s readiness probe, for safer Kubernetes rollouts</a></li>
 </ul><div class="tech">Go · Prometheus · Kubernetes · Docker · Helm</div></article>
 
@@ -153,8 +153,8 @@ section{padding-top:56px}
 <p>Work on CI reliability and on the plugin system in the wash runtime.</p>
 <ul>
 <li><a class="pr" href="https://github.com/wasmCloud/wasmCloud/issues/6160" target="_blank" rel="noopener"><b><span>Issue #6160 ↗</span><em class="now">In progress</em></b>Making the host signal an error when a timeout cuts a streaming HTTP response short</a></li>
-<li><a class="pr" href="https://github.com/wasmCloud/wasmCloud/pull/4361" target="_blank" rel="noopener"><b><span>PR #4361 ↗</span><em>Merged</em></b>Refactored GitHub Actions for contributors, cutting CI failures by 40%</a></li>
-<li><a class="pr" href="https://github.com/wasmCloud/wasmCloud/pull/5597" target="_blank" rel="noopener"><b><span>PR #5597 ↗</span><em>Merged</em></b>Warns when a plugin’s interface is already claimed by another plugin</a></li>
+<li><a class="pr" href="https://github.com/wasmCloud/wasmCloud/pull/5597" target="_blank" rel="noopener"><b><span>PR #5597 ↗</span><em>Merged</em></b>Warns operators when two plugins claim the same interface, a clash that used to pass silently</a></li>
+<li><a class="pr" href="https://github.com/wasmCloud/wasmCloud/pull/4361" target="_blank" rel="noopener"><b><span>PR #4361 ↗</span><em>Merged</em></b>Makes the commit check stop early with a clear error when there’s no Git repository</a></li>
 </ul><div class="tech">Rust · GitHub Actions</div></article>
 </div>
 <p class="more">These are just a few highlights. <a href="https://github.com/rabelmervin" target="_blank" rel="noopener">See more on GitHub ↗</a></p></section>
