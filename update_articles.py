@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 from datetime import date, datetime
 from email.utils import parsedate_to_datetime
 
-FEEDS = os.environ.get("FEED_URL", "https://tierthree.substack.com/feed https://rabelmervin.substack.com/feed").split()
+FEEDS = os.environ.get("FEED_URL", "https://rabelmervin.substack.com/feed").split()
 PAGE = os.environ.get("PAGE", "index.html")
 KEEP = 3
 START, END = "<!-- ARTICLES:START -->", "<!-- ARTICLES:END -->"
@@ -63,10 +63,14 @@ if page.count(START) != 1 or page.count(END) != 1:
 before, rest = page.split(START)
 block, after = rest.split(END)
 
+# Only articles from the Substacks in FEEDS stay on the page, so a closed one leaves no dead links.
+hosts = {urllib.parse.urlsplit(f).netloc for f in FEEDS}
 articles = {}  # link -> (date, row)
 for li in re.findall(r"<li data-date=.*?</li>", block, re.S):
     day = date.fromisoformat(re.search(r'data-date="([^"]+)"', li)[1])
-    articles[html.unescape(re.search(r'href="([^"]+)"', li)[1])] = (day, li)
+    link = html.unescape(re.search(r'href="([^"]+)"', li)[1])
+    if urllib.parse.urlsplit(link).netloc in hosts:
+        articles[link] = (day, li)
 for title, link, day in posts():
     if title and link and link.startswith("https://"):
         articles[link] = (day, row(title, link, day))
